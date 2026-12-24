@@ -1,7 +1,7 @@
 (()=>{
 const TK='pm_token', PD='pm_pending';
 let token=localStorage.getItem(TK), me=null, board=[], tab='total';
-const api=async d=>{const r=await fetch('api.php',{method:'POST',body:JSON.stringify({token,...d})});const j=await r.json();if(j.error)throw new Error(j.error);return j};
+const api=async d=>{const r=await fetch('api.php',{method:'POST',body:JSON.stringify({token,...d})});const x=await r.text();let j;try{j=JSON.parse(x)}catch(e){throw new Error('Server javobi noto‘g‘ri (kod '+r.status+'). test.php ni ochib tekshiring')}if(j.error)throw new Error(j.error);return j};
 const qid=q=>q.id||[...(q.q+q.o.join('|'))].reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))>>>0,7).toString(36);
 function setMe(j){me=j;state.xp=j.total;updateChrome()}
 window.addXP=()=>save(); window.spawnXPPopup=()=>{};

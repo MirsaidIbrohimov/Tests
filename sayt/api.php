@@ -3,6 +3,8 @@
 const ADMIN_PASSWORD = 'PAROLNI_OZGARTIRING';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+ini_set('display_errors','0');
+register_shutdown_function(function(){ $x=error_get_last(); if($x && in_array($x['type'],[E_ERROR,E_PARSE,E_COMPILE_ERROR])) { if(!headers_sent()) http_response_code(200); echo json_encode(['error'=>'PHP xatosi: '.$x['message']]); } });
 function out($d){ echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
 function fail($m){ out(['error'=>$m]); }
 $in = json_decode(file_get_contents('php://input'), true) ?: [];
@@ -22,9 +24,9 @@ function names($skip){ global $db; $n=str('name',30); $s=str('surname',30); if($
   foreach($db['users'] as $h=>$u) if($h!==$skip && low($u['name'].' '.$u['surname'])===low("$n $s")) fail('Bu ism-familiya band'); return [$n,$s]; }
 
 if ($a=='questions') out(['questions'=>array_values($db['questions'])]);
-if ($a=='register') { [$n,$s]=names(''); $tk=bin2hex(random_bytes(24)); $db['users'][hash('sha256',$tk)]=['name'=>$n,'surname'=>$s,'a'=>[]]; save(); out(['token'=>$tk]); }
+if ($a=='register') { list($n,$s)=names(''); $tk=bin2hex(random_bytes(24)); $db['users'][hash('sha256',$tk)]=['name'=>$n,'surname'=>$s,'a'=>[]]; save(); out(['token'=>$tk]); }
 if ($a=='me') out(stats($db['users'][uid()]));
-if ($a=='rename') { $h=uid(); [$n,$s]=names($h); $db['users'][$h]['name']=$n; $db['users'][$h]['surname']=$s; save(); out(stats($db['users'][$h])); }
+if ($a=='rename') { $h=uid(); list($n,$s)=names($h); $db['users'][$h]['name']=$n; $db['users'][$h]['surname']=$s; save(); out(stats($db['users'][$h])); }
 if ($a=='answer') {
   $h=uid(); $id=(string)($in['id']??''); $k=$in['k']??''; $ok=!empty($in['ok']);
   if (!preg_match('/^[a-z0-9]{1,20}$/i',$id)) fail('id');
