@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin panel</title>
+<style>body{margin:0;background:#090d16;color:#e2e8f0;font:16px system-ui}main{max-width:640px;margin:auto;padding:16px}input,textarea,select,button{box-sizing:border-box;width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #334155;background:#121a2e;color:#fff;font:inherit}button{background:#6366f1;border:0;font-weight:700}.c{background:#121a2e;border-radius:14px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.r{display:flex;gap:8px}.d{background:#be123c}[hidden]{display:none}</style></head><body><main>
+<form id="login"><h2>Admin panel</h2><input id="pw" type="password" placeholder="Parol" required><button>Kirish</button></form>
+<section id="panel" hidden><h2 id="sum"></h2>
+<form id="f"><h3>Savol qo‘shish / tahrirlash</h3><select id="t"></select><textarea id="q" placeholder="Savol" required></textarea>
+<input id="o0" placeholder="A variant" required><input id="o1" placeholder="B variant" required><input id="o2" placeholder="C variant" required><input id="o3" placeholder="D variant" required>
+<select id="ans"><option value="0">To‘g‘ri javob: A</option><option value="1">To‘g‘ri javob: B</option><option value="2">To‘g‘ri javob: C</option><option value="3">To‘g‘ri javob: D</option></select><input id="e" placeholder="Izoh"><button>Saqlash</button></form>
+<h3>Qo‘shilgan savollar</h3><div id="qs"></div><h3>O‘quvchilar</h3><input id="find" placeholder="Qidirish"><div id="us"></div></section></main>
+<script>
+const $=i=>document.getElementById(i);let pass='',D,edit='';
+const h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+async function api(d){try{const j=await(await fetch('api.php',{method:'POST',body:JSON.stringify({a:'a_list',pass,...d})})).json();if(j.error)throw Error(j.error);D=j;draw();return true}catch(e){alert(e.message);return false}}
+function draw(){$('sum').textContent=D.users.length+' o‘quvchi, '+D.questions.length+' yangi savol';
+$('qs').innerHTML=D.questions.map(q=>`<div class="c">${h(q.q)}<div class="r"><button onclick="ed('${q.id}')">Tahrirlash</button><button class="d" onclick="act('a_del','${q.id}')">O‘chirish</button></div></div>`).join('');
+$('us').innerHTML=D.users.sort((a,b)=>b.total-a.total).filter(u=>(u.name+' '+u.surname).toLowerCase().includes($('find').value.toLowerCase())).map(u=>`<div class="c">${h(u.name+' '+u.surname)}: <b>${u.total}</b> ball (test ${u.test}, masala ${u.task})<div class="r"><button onclick="act('a_user_reset','${u.id}')">Ballni nollash</button><button class="d" onclick="act('a_user_del','${u.id}')">O‘chirish</button></div></div>`).join('')}
+function act(a,id){if(confirm('Ishonchingiz komilmi?'))api({a,id})}
+function ed(id){const q=D.questions.find(x=>x.id===id);edit=id;$('t').value=q.t;$('q').value=q.q;q.o.forEach((o,i)=>$('o'+i).value=o);$('ans').value=q.a;$('e').value=q.e;$('f').scrollIntoView()}
+$('find').oninput=draw;
+$('login').onsubmit=async e=>{e.preventDefault();pass=$('pw').value;if(await api()){$('login').hidden=true;$('panel').hidden=false}};
+$('f').onsubmit=async e=>{e.preventDefault();if(await api({a:'a_save',id:edit,t:$('t').value,q:$('q').value,o:[0,1,2,3].map(i=>$('o'+i).value),ans:$('ans').value,e:$('e').value})){edit='';$('f').reset();alert('Saqlandi')}};
+fetch('index.html').then(r=>r.text()).then(s=>{const b=s.slice(s.indexOf('const TOPICS'),s.indexOf('const BASE_QUIZZES'));$('t').innerHTML=[...b.matchAll(/\bid\s*:\s*(\d+)[\s\S]*?\btitle\s*:\s*(["'`])(.*?)\2/g)].map(m=>`<option value="${m[1]}">${m[1]}. ${h(m[3])}</option>`).join('')});
+</script></body></html>
