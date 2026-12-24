@@ -1,0 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "mkdir -p dist && cp sayt/index.html sayt/admin.html sayt/lms.css sayt/lms.js dist/"
+  publish = "dist"
