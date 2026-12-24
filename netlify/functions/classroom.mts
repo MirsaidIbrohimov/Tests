@@ -1,7 +1,8 @@
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { and, eq, sql } from 'drizzle-orm';
+import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { promisify } from 'node:util';
+import { and, eq, gt, isNull, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/netlify-db';
-import { questions, students } from '../../db/schema';
+import { questions, students, studentSessions } from '../../db/schema';
 
 export const config = { path: ['/api/classroom', '/api.php', '/test.php'] };
 
@@ -9,6 +10,16 @@ const hash = (value: string) => createHash('sha256').update(value).digest('hex')
 const string = (value: unknown) => typeof value === 'string' ? value : '';
 const clean = (value: unknown, limit: number) =>
   string(value).trim().replace(/\s+/gu, ' ').slice(0, limit);
+
+const derivePassword = promisify(scrypt);
+const normalizeLogin = (value: unknown) => string(value).trim().toLowerCase();
+const validLogin = (login: string) => /^[a-z0-9_.-]{3,32}$/.test(login);
+const validPassword = (password: string) => password.length >= 8 && password.length <= 128;
+
+async function passwordHash(password: string) {
+  const salt = randomBytes(16).toString('hex');
+  return salt + ':' + (await derivePassword(password, salt, 64) as Buffer).toString('hex');
+}
 
 function stats(student: typeof students.$inferSelect) {
   let test = 0;
@@ -58,6 +69,10 @@ export default async function handler(request: Request) {
     const getStudent = async (id: string) =>
       (await db.select().from(students).where(eq(students.id, id)))[0];
 
+    const currentAccount = (student: typeof students.$inferSelect) => ({
+      ...stats(student), login: student.login,
+    });
+
     if (action === 'questions') return reply({ questions: await db.select().from(questions) });
 
     if (action.startsWith('a_')) {
@@ -98,31 +113,74 @@ export default async function handler(request: Request) {
       }
       return reply({
         users: (await db.select().from(students)).map(student => ({
-          ...stats(student), id: student.id, n: Object.keys(student.scores).length,
+          ...currentAccount(student), id: student.id, n: Object.keys(student.scores).length,
         })),
         questions: await db.select().from(questions),
       });
     }
 
-    if (action === 'register' || action === 'rename') {
+    const login = normalizeLogin(input.login);
+    const password = string(input.password);
+
+    if (action === 'login') {
+      if (!validLogin(login) || !validPassword(password)) return error('Login yoki parol noto‘g‘ri', 401);
+      const [student] = await db.select().from(students).where(eq(students.login, login));
+      const [salt, expected] = student?.passwordHash?.split(':') ?? ['0'.repeat(32), '0'.repeat(128)];
+      const derived = await derivePassword(password, salt, 64) as Buffer;
+      if (!timingSafeEqual(derived, Buffer.from(expected, 'hex')) || !student?.passwordHash) {
+        return error('Login yoki parol noto‘g‘ri', 401);
+      }
+      const token = randomBytes(24).toString('hex');
+      await db.insert(studentSessions).values({
+        id: hash(token), studentId: student.id, expiresAt: new Date(Date.now() + 30 * 86400000),
+      });
+      return reply({ token, ...currentAccount(student) });
+    }
+
+    if (action === 'register') {
       const name = clean(input.name, 30);
       const surname = clean(input.surname, 30);
       if (!name || !surname) return error('Ism va familiyani kiriting');
-      const fields = { name, surname, nameKey: (name + ' ' + surname).toLowerCase() };
-      if (action === 'register') {
-        const token = randomBytes(24).toString('hex');
-        await db.insert(students).values({ id: hash(token), ...fields });
-        return reply({ token });
+      if (!validLogin(login) || !validPassword(password)) {
+        return error('Login 3–32 belgidan, parol 8–128 belgidan iborat bo‘lsin');
       }
-      const [student] = await db.update(students).set(fields)
-        .where(eq(students.id, hash(string(input.token)))).returning();
-      return student ? reply(stats(student)) : error('auth', 401);
+      const token = randomBytes(24).toString('hex');
+      const [student] = await db.insert(students).values({
+        id: hash(token), name, surname, nameKey: (name + ' ' + surname).toLowerCase(),
+        login, passwordHash: await passwordHash(password),
+      }).returning();
+      return reply({ token, ...currentAccount(student) });
     }
 
-    const studentId = hash(string(input.token));
+    const tokenHash = hash(string(input.token));
+    const [session] = await db.select().from(studentSessions).where(and(
+      eq(studentSessions.id, tokenHash), gt(studentSessions.expiresAt, new Date()),
+    ));
+    const studentId = session?.studentId ?? tokenHash;
     const student = await getStudent(studentId);
-    if (!student) return error('auth', 401);
-    if (action === 'me') return reply(stats(student));
+    if (!student || (!session && !student.legacyActive)) return error('auth', 401);
+    if (action === 'logout') {
+      if (session) await db.delete(studentSessions).where(eq(studentSessions.id, tokenHash));
+      else await db.update(students).set({ legacyActive: false }).where(eq(students.id, studentId));
+      return reply({ ok: true });
+    }
+    if (action === 'set_account') {
+      if (!validLogin(login) || !validPassword(password)) {
+        return error('Login 3–32 belgidan, parol 8–128 belgidan iborat bo‘lsin');
+      }
+      const [updated] = await db.update(students).set({ login, passwordHash: await passwordHash(password) })
+        .where(and(eq(students.id, studentId), eq(students.legacyActive, true), isNull(students.login))).returning();
+      return updated ? reply(currentAccount(updated)) : error('Akkaunt uchun login allaqachon yaratilgan', 409);
+    }
+    if (action === 'rename') {
+      const name = clean(input.name, 30);
+      const surname = clean(input.surname, 30);
+      if (!name || !surname) return error('Ism va familiyani kiriting');
+      const [updated] = await db.update(students).set({ name, surname, nameKey: (name + ' ' + surname).toLowerCase() })
+        .where(eq(students.id, studentId)).returning();
+      return updated ? reply(currentAccount(updated)) : error('auth', 401);
+    }
+    if (action === 'me') return reply(currentAccount(student));
     if (action === 'board') {
       return reply({ list: (await db.select().from(students)).map(row => ({
         ...stats(row), me: row.id === studentId,
@@ -143,22 +201,23 @@ export default async function handler(request: Request) {
     for (let attempt = 0; attempt < 8; attempt++) {
       if (Object.hasOwn(current.scores, key) ||
           (kind !== 'q' && Object.hasOwn(current.scores, 't' + id))) {
-        return reply({ ...stats(current), delta: 0 });
+        return reply({ ...currentAccount(current), delta: 0 });
       }
       const [updated] = await db.update(students).set({
         scores: { ...current.scores, [key]: delta },
         revision: current.revision + 1,
       }).where(and(eq(students.id, studentId), eq(students.revision, current.revision))).returning();
-      if (updated) return reply({ ...stats(updated), delta });
+      if (updated) return reply({ ...currentAccount(updated), delta });
       const latest = await getStudent(studentId);
       if (!latest) return error('auth', 401);
       current = latest;
     }
     return error('Qayta urinib ko‘ring', 503);
   } catch (cause) {
-    const failure = cause as { code?: string; cause?: { code?: string } };
+    const failure = cause as { code?: string; constraint?: string; cause?: { code?: string; constraint?: string } };
     if (failure.code === '23505' || failure.cause?.code === '23505') {
-      return error('Bu ism-familiya band', 409);
+      const constraint = failure.constraint ?? failure.cause?.constraint;
+      return error(constraint === 'students_login_unique' ? 'Bu login band' : 'Bu ism-familiya yoki login band', 409);
     }
     return error('Server ma’lumotlarni qayta ishlay olmadi', 503);
   }
