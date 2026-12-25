@@ -13,7 +13,7 @@ const h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 async function api(d){try{const j=await(await fetch('api.php',{method:'POST',body:JSON.stringify({a:'a_list',pass,...d})})).json();if(j.error)throw Error(j.error);D=j;draw();if(j.newPass)prompt('Yangi parol. O‘quvchiga bering, u qayta ko‘rsatilmaydi:',j.newPass);return true}catch(e){alert(e.message);return false}}
 function draw(){$('sum').textContent=D.users.length+' o‘quvchi, '+D.questions.length+' yangi savol';
 $('qs').innerHTML=D.questions.map(q=>`<div class="c">${h(q.q)}<div class="r"><button onclick="ed('${q.id}')">Tahrirlash</button><button class="d" onclick="act('a_del','${q.id}')">O‘chirish</button></div></div>`).join('');
-$('us').innerHTML=D.users.sort((a,b)=>b.total-a.total).filter(u=>(u.name+' '+u.surname).toLowerCase().includes($('find').value.toLowerCase())).map(u=>`<div class="c">${h(u.name+' '+u.surname)}: <b>${u.total}</b> ball (test ${u.test}, masala ${u.task})<br><small>Darslar: ${u.done}/23, ketma-ket ${u.streak} kun, oxirgi faollik: ${h(u.day||'yo‘q')}</small><div class="r"><button onclick="act('a_user_reset','${u.id}')">Ballni nollash</button><button onclick="act('a_user_pass','${u.id}')">Yangi parol</button><button class="d" onclick="act('a_user_del','${u.id}')">O‘chirish</button></div></div>`).join('')}
+$('us').innerHTML=D.users.sort((a,b)=>b.total-a.total).filter(u=>(u.name+' '+u.surname).toLowerCase().includes($('find').value.toLowerCase())).map(u=>`<div class="c">${h(u.name+' '+u.surname)}: <b>${u.total}</b> ball (test ${u.test}, masala ${u.task})<br><small>Login: ${h(u.login||'(ism familiyasi)')}, darslar: ${u.done}/23, ketma-ket ${u.streak} kun, oxirgi faollik: ${h(u.day||'yo‘q')}</small><div class="r"><button onclick="act('a_user_reset','${u.id}')">Ballni nollash</button><button onclick="act('a_user_pass','${u.id}')">Yangi parol</button><button class="d" onclick="act('a_user_del','${u.id}')">O‘chirish</button></div></div>`).join('')}
 function act(a,id){if(confirm('Ishonchingiz komilmi?'))api({a,id})}
 function ed(id){const q=D.questions.find(x=>x.id===id);edit=id;$('t').value=q.t;$('q').value=q.q;q.o.forEach((o,i)=>$('o'+i).value=o);$('ans').value=q.a;$('e').value=q.e;$('cancel').hidden=false;$('f').scrollIntoView()}
 function stop(){edit='';$('f').reset();$('cancel').hidden=true}
@@ -23,7 +23,7 @@ $('login').onsubmit=async e=>{e.preventDefault();pass=$('pw').value;if(await api
 $('f').onsubmit=async e=>{e.preventDefault();if(await api({a:'a_save',id:edit,t:$('t').value,q:$('q').value,o:[0,1,2,3].map(i=>$('o'+i).value),ans:$('ans').value,e:$('e').value})){stop();alert('Saqlandi')}};
 $('csv').onclick=()=>{
   const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}; // Excel formula sifatida o‘qimasin
-  const rows=[['Ism','Familiya','Umumiy ball','Test','Masala','Darslar','Oxirgi faollik'],...D.users.map(u=>[u.name,u.surname,u.total,u.test,u.task,u.done,u.day])];
+  const rows=[['Login','Ism','Familiya','Umumiy ball','Test','Masala','Darslar','Oxirgi faollik'],...D.users.map(u=>[u.login,u.name,u.surname,u.total,u.test,u.task,u.done,u.day])];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv'}));a.download='natijalar.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('t').innerHTML=TOPICS.map(t=>`<option value="${t.id}">${t.id}. ${h(t.title)}</option>`).join('');
 </script></body></html>

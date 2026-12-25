@@ -92,6 +92,16 @@ function findUser($n, $s) {
   foreach ($db['users'] as $id => $u) if (low($u['name'].' '.$u['surname']) === low("$n $s")) return (string)$id;
   return null;
 }
+function loginName() {
+  $l = low(str('login', 61));
+  if (!preg_match('/^[a-z0-9_.]{3,20}$/', $l)) fail('Login 3–20 belgi bo‘lsin: lotin harflari, raqam, nuqta yoki _');
+  return $l;
+}
+function findLogin($l) { // login paydo bo'lishidan oldin ro'yxatdan o'tganlar «Ism Familiya» yozib kiradi
+  global $db; $l = low($l);
+  foreach ($db['users'] as $id => $u) if ($l !== '' && $l === ($u['login'] ?? low($u['name'].' '.$u['surname']))) return (string)$id;
+  return null;
+}
 function names($skip) {
   $n = str('name', 30); $s = str('surname', 30);
   if ($n === '' || $s === '') fail('Ism va familiyani kiriting');
@@ -107,21 +117,22 @@ function password() {
 
 if ($a === 'questions') out(['questions'=>array_values($db['questions'])]);
 if ($a === 'register') {
-  list($n, $s) = names(null); $p = password();
+  list($n, $s) = names(null); $lg = loginName(); $p = password();
+  if (findLogin($lg) !== null) fail('Bu login band, boshqasini tanlang');
   if (count($db['users']) >= MAX_USERS) fail('Ro‘yxatdan o‘tish vaqtincha yopiq');
   $id = 'u'.bin2hex(random_bytes(8));
-  $db['users'][$id] = ['name'=>$n, 'surname'=>$s, 'pw'=>password_hash($p, PASSWORD_DEFAULT), 'a'=>[], 'at'=>date('Y-m-d')];
+  $db['users'][$id] = ['login'=>$lg, 'name'=>$n, 'surname'=>$s, 'pw'=>password_hash($p, PASSWORD_DEFAULT), 'a'=>[], 'at'=>date('Y-m-d')];
   $tk = newToken($id); save(); out(['token'=>$tk]);
 }
 if ($a === 'login') {
-  $id = findUser(str('name', 30), str('surname', 30));
-  if ($id === null) fail('Ism-familiya yoki parol noto‘g‘ri');
+  $id = findLogin(str('login', 61));
+  if ($id === null) fail('Login yoki parol noto‘g‘ri');
   $u = &$db['users'][$id];
   if (($u['until'] ?? 0) > time()) fail('Ko‘p xato urinish. Bir daqiqadan keyin qayta urinib ko‘ring');
   if (!password_verify(raw('password'), $u['pw'] ?? '')) {
     $u['fails'] = ($u['fails'] ?? 0) + 1;
     if ($u['fails'] >= 5) { $u['fails'] = 0; $u['until'] = time() + 60; }
-    save(); fail('Ism-familiya yoki parol noto‘g‘ri');
+    save(); fail('Login yoki parol noto‘g‘ri');
   }
   unset($u['fails'], $u['until']); $tk = newToken($id); save(); out(['token'=>$tk]);
 }
@@ -193,5 +204,5 @@ if ($a === 'a_user_pass' && isset($db['users'][$id])) {
   $extra = ['newPass'=>$p];
 }
 $l = [];
-foreach ($db['users'] as $uid => $u) $l[] = stats($u) + ['id'=>(string)$uid, 'n'=>count($u['a']), 'done'=>count($u['done'] ?? []), 'streak'=>streak($u), 'day'=>$u['day'] ?? ''];
+foreach ($db['users'] as $uid => $u) $l[] = stats($u) + ['id'=>(string)$uid, 'login'=>$u['login'] ?? '', 'n'=>count($u['a']), 'done'=>count($u['done'] ?? []), 'streak'=>streak($u), 'day'=>$u['day'] ?? ''];
 out(['users'=>$l, 'questions'=>array_values($db['questions'])] + $extra);

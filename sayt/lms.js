@@ -39,7 +39,7 @@ function expired(){token=null;localStorage.removeItem(TK);if(!document.querySele
 async function enter(merge){
   const j=await api({a:'me'});
   const other=state.name&&state.name!==j.name; // shu brauzerda boshqa o'quvchi ishlagan
-  if(other){const f=state.font;state=defState();state.font=f}
+  if(other){if(merge)localStorage.removeItem(PD);const f=state.font;state=defState();state.font=f}
   if(merge&&!other){ // endigina kirdi: brauzerdagi va serverdagi natijalar birlashadi
     state.done=[...new Set([...state.done,...j.done])];
     for(const[k,v]of Object.entries(j.best))state.bestQuiz[k]=Math.max(v,state.bestQuiz[k]||0);
@@ -51,20 +51,23 @@ function gate(mode,msg=''){
   document.querySelector('.gate')?.remove();
   const edit=mode==='edit',login=mode==='login';
   const g=document.createElement('div');g.className='gate';
-  g.innerHTML=`<form class="box"><h2 class="text-xl font-extrabold text-white">${edit?'Ismni tahrirlash':'PyMaster LMS'}</h2>
-  ${edit?'':`<div class="tabs"><button type="button" class="${login?'':'on'}" data-m="register">Ro‘yxatdan o‘tish</button><button type="button" class="${login?'on':''}" data-m="login">Kirish</button></div>`}
-  <p class="text-sm text-slate-400 mt-3">${login?'Ro‘yxatdan o‘tgandagi ism, familiya va parolingizni kiriting.':'Ism va familiyangiz reytingda ko‘rinadi.'}</p>
-  <input name="n" placeholder="Ism" aria-label="Ism" autocomplete="given-name" maxlength="30" required><input name="s" placeholder="Familiya" aria-label="Familiya" autocomplete="family-name" maxlength="30" required>
-  ${edit?'':`<input name="p" type="password" placeholder="Parol (kamida 6 belgi)" aria-label="Parol" autocomplete="${login?'current-password':'new-password'}" minlength="6" maxlength="72" required>`}
-  <p class="err text-sm text-rose-300 mt-2" role="alert">${esc(msg)}</p><button class="big">${edit?'Saqlash':login?'Kirish':'Boshlash'}</button>${edit?'<button type="button" class="big cancel" style="background:#1b2440">Bekor qilish</button>':login?'<p class="text-xs text-slate-400 mt-3">Parolni unutdingizmi? O‘qituvchingiz admin paneldan yangisini beradi.</p>':''}</form>`;
+  const inp=(n,ph,ac,x='')=>`<input name="${n}" placeholder="${ph}" aria-label="${ph}" autocomplete="${ac}" ${x} required>`;
+  const names=inp('n','Ism','given-name','maxlength="30"')+inp('s','Familiya','family-name','maxlength="30"');
+  const user=inp('l','Login','username',`autocapitalize="none" spellcheck="false" ${login?'maxlength="61"':'minlength="3" maxlength="20" pattern="[A-Za-z0-9_.]{3,20}" title="3–20 belgi: lotin harflari, raqam, nuqta yoki _"'}`);
+  const pass=inp('p',login?'Parol':'Parol (kamida 6 belgi)',login?'current-password':'new-password','type="password" minlength="6" maxlength="72"');
+  g.innerHTML=`<form class="box"><h2 class="text-xl font-extrabold text-white">${edit?'Ismni tahrirlash':login?'Kirish':'Ro‘yxatdan o‘tish'}</h2>
+  <p class="text-sm text-slate-400 mt-1">${login?'Login va parolingizni kiriting.':'Ism va familiyangiz reytingda ko‘rinadi.'}</p>
+  ${edit?names:login?user+pass:names+user+pass}
+  <p class="err text-sm text-rose-300 mt-2" role="alert">${esc(msg)}</p><button class="big">${edit?'Saqlash':login?'Kirish':'Ro‘yxatdan o‘tish'}</button>
+  ${edit?'<button type="button" class="big cancel" style="background:#1b2440">Bekor qilish</button>':`<p class="text-sm text-slate-400 mt-4 text-center">${login?'Hali akkauntingiz yo‘qmi?':'Akkauntingiz bormi?'} <button type="button" class="text-cyan-300 font-bold p-2" data-m="${login?'register':'login'}">${login?'Ro‘yxatdan o‘tish':'Kirish'}</button></p>`}
+  ${login?'<p class="text-xs text-slate-500 mt-1 text-center">Parolni unutdingizmi? O‘qituvchingizdan yangisini so‘rang.</p>':''}</form>`;
   document.body.append(g);const f=g.firstChild;
   g.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>gate(b.dataset.m));
   if(edit){f.n.value=me.name;f.s.value=me.surname;g.querySelector('.cancel').onclick=()=>g.remove()}
-  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button.big');b.disabled=true;try{const d={name:f.n.value,surname:f.s.value};
+  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button.big');b.disabled=true;try{const d=login?{}:{name:f.n.value,surname:f.s.value};
     if(edit){setMe(await api({a:'rename',...d}));await load()}
     else{
-      token=(await api({a:login?'login':'register',...d,password:f.p.value})).token;
-      if(state.name&&state.name!==d.name.trim())localStorage.removeItem(PD);
+      token=(await api({a:login?'login':'register',...d,login:f.l.value,password:f.p.value})).token;
       localStorage.setItem(TK,token);await enter(true);
     }
     g.remove();render()}catch(x){f.querySelector('.err').textContent=x instanceof TypeError?'Internet aloqasini tekshiring':x.message}b.disabled=false};
@@ -105,7 +108,7 @@ const _goFull=window.go;window.go=(v,el)=>{full(false);_goFull(v,el)};
 (async()=>{
   try{(await api({a:'questions'})).questions.forEach(q=>QUIZZES.push(q))}catch(e){}
   render();
-  if(!token)return gate('register');
+  if(!token)return gate('login');
   try{await enter();render()}catch(e){if(e.message==='auth')expired();else toast('Serverga ulanib bo‘lmadi')}
 })();
 })();
