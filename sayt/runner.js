@@ -1,19 +1,21 @@
-// Python'ni alohida oqimda ishga tushiradi: cheksiz sikl sahifani qotirmaydi, lms.js uni to'xtata oladi.
-const V = 'https://cdn.jsdelivr.net/pyodide/v0.29.0/full/';
-let ready;
+// Python'ni (Brython) alohida oqimda ishga tushiradi: cheksiz sikl sahifani qotirmaydi, sahifa uni to'xtata oladi.
+self.window = self;
+let ready, stdlib = false;
 async function boot() {
-  importScripts(V + 'pyodide.js');
-  const py = await loadPyodide({ indexURL: V });
+  importScripts('py/brython.min.js');
   const r = await fetch('check.py');
   if (!r.ok) throw new Error('check.py yuklanmadi');
-  py.runPython(await r.text());
-  return py;
+  return await r.text();
 }
 onmessage = async e => {
   const { id, code, test, stdin } = e.data;
+  if (e.data.warm) { ready ||= boot(); ready.catch(() => { ready = null; }); return; }
   try {
-    const py = await (ready ||= boot());
+    const check = await (ready ||= boot());
+    if (!stdlib && /\b(import|from)\b/.test(code)) { importScripts('py/brython_stdlib.js'); stdlib = true; }
     postMessage({ id, started: true });
-    postMessage({ id, result: JSON.parse(py.globals.get('run_task')(code, test || '', stdin || '20')) });
+    self.lmsJob = [code, test || '', stdin || '20'];
+    self.lmsDone = (out, error, ok) => postMessage({ id, result: { out, error, ok } });
+    __BRYTHON__.runPythonSource(check + '\nfrom browser import self as _w\n_w.lmsDone(*run_task(*[str(x) for x in _w.lmsJob]))\n', 'lms_check');
   } catch (x) { ready = null; postMessage({ id, fail: String(x && x.message || x) }); }
 };

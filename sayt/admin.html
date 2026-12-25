@@ -1,29 +1,89 @@
-<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin panel</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 11l5 5-5 5M17 21h6' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
-<style>body{margin:0;background:#090d16;color:#e2e8f0;font:16px system-ui}main{max-width:640px;margin:auto;padding:16px}input,textarea,select,button{box-sizing:border-box;width:100%;padding:12px;margin:5px 0;border-radius:12px;border:1px solid #334155;background:#121a2e;color:#fff;font:inherit}button{background:#6366f1;border:0;font-weight:700}.c{background:#121a2e;border-radius:14px;padding:12px;margin:8px 0;overflow-wrap:anywhere}.r{display:flex;gap:8px}.d{background:#be123c}[hidden]{display:none}</style></head><body><main>
-<form id="login"><h2>Admin panel</h2><input id="pw" type="password" placeholder="Parol" required><button>Kirish</button></form>
-<section id="panel" hidden><h2 id="sum"></h2>
-<form id="f"><h3>Savol qo‘shish / tahrirlash</h3><select id="t"></select><textarea id="q" placeholder="Savol" required></textarea>
-<input id="o0" placeholder="A variant" required><input id="o1" placeholder="B variant" required><input id="o2" placeholder="C variant" required><input id="o3" placeholder="D variant" required>
-<select id="ans"><option value="0">To‘g‘ri javob: A</option><option value="1">To‘g‘ri javob: B</option><option value="2">To‘g‘ri javob: C</option><option value="3">To‘g‘ri javob: D</option></select><input id="e" placeholder="Izoh"><button>Saqlash</button><button type="button" id="cancel" class="d" hidden>Tahrirlashni bekor qilish</button></form>
-<h3>Qo‘shilgan savollar</h3><div id="qs"></div><h3>O‘quvchilar</h3><button id="csv" type="button">Natijalarni yuklab olish (CSV)</button><input id="find" placeholder="Qidirish" aria-label="O‘quvchi qidirish"><div id="us"></div></section></main>
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin panel — PyMaster LMS</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 11l5 5-5 5M17 21h6' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#090d16;color:#e2e8f0;font:16px system-ui}main{max-width:860px;margin:auto;padding:16px}
+h2,h3{margin:0}h3{font-size:16px;margin-bottom:6px}small,.m{color:#94a3b8;font-size:13px}
+input,textarea,select,button{padding:11px 12px;border-radius:12px;border:1px solid #334155;background:#121a2e;color:#fff;font:inherit;min-width:0}
+input,textarea,select{width:100%;margin:4px 0}button{background:#6366f1;border:0;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.12)}
+.g{background:#1b2440}.d{background:#be123c}.b{background:#0e7490}:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+.top,.row,.u{display:flex;gap:8px;align-items:center}.top{justify-content:space-between;margin-bottom:12px;flex-wrap:wrap}.row>*{flex:1}.wrap{flex-wrap:wrap}
+.tabs button{background:#1b2440}.tabs .on{background:#6366f1}
+.u,.c{background:#121a2e;border:1px solid #222c47;border-radius:14px;padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
+.u .n{width:34px;text-align:center;font-weight:800}.u .i{flex:1;min-width:0}.u .t{font-weight:800;color:#6ee7b7;font-size:18px}.u button{padding:9px 11px}.fz{border-color:#0e7490;background:#0b2030}
+dialog{border:1px solid #334155;border-radius:20px;background:#0d1424;color:inherit;width:min(520px,calc(100vw - 20px));max-height:92vh;padding:18px}dialog::backdrop{background:#000a}
+section.s{border-top:1px solid #222c47;padding:14px 0}label{font-size:13px;color:#94a3b8}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#065f46;padding:12px 18px;border-radius:12px;font-weight:700;z-index:9}[hidden]{display:none!important}
+#login{max-width:380px;margin:12vh auto}#login button{width:100%}
+@media(max-width:560px){.u .mv{display:none}}
+</style></head><body><main>
+<form id="login"><h2>Admin panel</h2><input id="pw" type="password" placeholder="Parol" aria-label="Parol" autocomplete="current-password" required><button>Kirish</button></form>
+<div id="panel" hidden>
+  <div class="top"><div><h2>Admin panel</h2><small id="sum"></small></div><div class="row"><button class="g" id="reload">Yangilash</button><button class="g" id="exit">Chiqish</button></div></div>
+  <div class="row tabs" style="margin-bottom:12px"><button data-tab="users" class="on">O‘quvchilar va reyting</button><button data-tab="ques">Savollar</button></div>
+  <div id="users"><div class="row wrap"><input id="find" type="search" placeholder="Ism yoki login bo‘yicha qidirish" aria-label="Qidirish" style="flex:3 1 220px"><select id="flt" aria-label="Saralash" style="flex:1 1 130px"><option value="">Hammasi</option><option value="on">Faol</option><option value="fz">Muzlatilgan</option></select><button id="csv" class="g" type="button">CSV yuklash</button></div><div id="us"></div></div>
+  <div id="ques" hidden>
+    <form id="f" class="c"><h3 id="ft">Savol qo‘shish</h3><select id="t" aria-label="Mavzu"></select><textarea id="q" placeholder="Savol" aria-label="Savol" required></textarea>
+    <input id="o0" placeholder="A variant" required><input id="o1" placeholder="B variant" required><input id="o2" placeholder="C variant" required><input id="o3" placeholder="D variant" required>
+    <select id="ans" aria-label="To‘g‘ri javob"><option value="0">To‘g‘ri javob: A</option><option value="1">To‘g‘ri javob: B</option><option value="2">To‘g‘ri javob: C</option><option value="3">To‘g‘ri javob: D</option></select><input id="e" placeholder="Izoh">
+    <div class="row"><button>Saqlash</button><button type="button" id="cancel" class="g" hidden>Bekor qilish</button></div></form>
+    <div id="qs"></div></div>
+</div></main>
+<dialog id="dlg"></dialog><div id="msg" role="status" hidden></div>
 <script src="data.js"></script>
 <script>
-const $=i=>document.getElementById(i);let pass='',D,edit='';
+const $=i=>document.getElementById(i),SK='pm_admin';let pass=sessionStorage.getItem(SK)||'',D,edit='',cur='',show=false,mt;
 const h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-async function api(d){try{const j=await(await fetch('api.php',{method:'POST',body:JSON.stringify({a:'a_list',pass,...d})})).json();if(j.error)throw Error(j.error);D=j;draw();if(j.newPass)prompt('Yangi parol. O‘quvchiga bering, u qayta ko‘rsatilmaydi:',j.newPass);return true}catch(e){alert(e.message);return false}}
-function draw(){$('sum').textContent=D.users.length+' o‘quvchi, '+D.questions.length+' yangi savol';
-$('qs').innerHTML=D.questions.map(q=>`<div class="c">${h(q.q)}<div class="r"><button onclick="ed('${q.id}')">Tahrirlash</button><button class="d" onclick="act('a_del','${q.id}')">O‘chirish</button></div></div>`).join('');
-$('us').innerHTML=D.users.sort((a,b)=>b.total-a.total).filter(u=>(u.name+' '+u.surname).toLowerCase().includes($('find').value.toLowerCase())).map(u=>`<div class="c">${h(u.name+' '+u.surname)}: <b>${u.total}</b> ball (test ${u.test}, masala ${u.task})<br><small>Login: ${h(u.login||'(ism familiyasi)')}, darslar: ${u.done}/23, ketma-ket ${u.streak} kun, oxirgi faollik: ${h(u.day||'yo‘q')}</small><div class="r"><button onclick="act('a_user_reset','${u.id}')">Ballni nollash</button><button onclick="act('a_user_pass','${u.id}')">Yangi parol</button><button class="d" onclick="act('a_user_del','${u.id}')">O‘chirish</button></div></div>`).join('')}
-function act(a,id){if(confirm('Ishonchingiz komilmi?'))api({a,id})}
-function ed(id){const q=D.questions.find(x=>x.id===id);edit=id;$('t').value=q.t;$('q').value=q.q;q.o.forEach((o,i)=>$('o'+i).value=o);$('ans').value=q.a;$('e').value=q.e;$('cancel').hidden=false;$('f').scrollIntoView()}
-function stop(){edit='';$('f').reset();$('cancel').hidden=true}
-$('cancel').onclick=stop;
-$('find').oninput=draw;
-$('login').onsubmit=async e=>{e.preventDefault();pass=$('pw').value;if(await api()){$('login').hidden=true;$('panel').hidden=false}};
-$('f').onsubmit=async e=>{e.preventDefault();if(await api({a:'a_save',id:edit,t:$('t').value,q:$('q').value,o:[0,1,2,3].map(i=>$('o'+i).value),ans:$('ans').value,e:$('e').value})){stop();alert('Saqlandi')}};
+function say(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,2500)}
+async function api(d,ok){
+  try{const j=await(await fetch('api.php',{method:'POST',body:JSON.stringify({a:'a_list',pass,...d})})).json();if(j.error)throw Error(j.error);
+    D=j;draw();if(ok)say(ok);return true}
+  catch(e){alert(e instanceof TypeError||e instanceof SyntaxError?'Serverga ulanib bo‘lmadi':e.message);return false}
+}
+function draw(){
+  D.users.forEach((u,i)=>u.place=i+1);
+  $('sum').textContent=`${D.users.length} o‘quvchi, ${D.users.filter(u=>u.frozen).length} muzlatilgan, ${D.questions.length} qo‘shilgan savol`;
+  const s=$('find').value.trim().toLowerCase(),f=$('flt').value;
+  $('us').innerHTML=D.users.filter(u=>(u.name+' '+u.surname+' '+u.login).toLowerCase().includes(s)&&(!f||(f==='fz')===!!u.frozen)).map(u=>`<div class="u ${u.frozen?'fz':''}"><span class="n">${['🥇','🥈','🥉'][u.place-1]||u.place}</span>
+    <div class="i"><b>${h(u.name+' '+u.surname)}</b> ${u.frozen?'❄️':''}<br><small>${h(u.login||'login yo‘q')} · test ${u.test} · masala ${u.task}${u.bonus?' · qo‘shimcha '+u.bonus:''} · dars ${u.done}/23</small></div>
+    <span class="t">${u.total}</span><button class="g mv" aria-label="Bir o‘rin yuqoriga" title="Yuqoriga" ${u.place===1?'disabled':''} onclick="move('${u.id}',${u.place-1})">▲</button><button class="g mv" aria-label="Bir o‘rin pastga" title="Pastga" ${u.place===D.users.length?'disabled':''} onclick="move('${u.id}',${u.place+1})">▼</button>
+    <button onclick="openUser('${u.id}')">Boshqarish</button></div>`).join('')||'<p class="m">O‘quvchi topilmadi.</p>';
+  $('qs').innerHTML=D.questions.map(q=>`<div class="c"><b>${h(q.q)}</b><br><small>${h(TOPICS.find(t=>t.id===q.t)?.title||'')} · javob: ${h(q.o[q.a])}</small><div class="row" style="margin-top:8px"><button class="g" onclick="ed('${q.id}')">Tahrirlash</button><button class="d" onclick="confirm('Savol o‘chirilsinmi?')&&api({a:'a_del',id:'${q.id}'},'Savol o‘chirildi')">O‘chirish</button></div></div>`).join('')||'<p class="m">Hali savol qo‘shilmagan.</p>';
+  if($('dlg').open)dialog();
+}
+const move=(id,place)=>api({a:'a_user_move',id,place},'O‘rni o‘zgardi');
+function openUser(id){cur=id;show=false;dialog();if(!$('dlg').open)$('dlg').showModal()}
+function dialog(){
+  const u=D.users.find(x=>x.id===cur);if(!u)return $('dlg').close();
+  $('dlg').innerHTML=`<div class="top"><div><h2>${h(u.name+' '+u.surname)}</h2><small>${u.place}-o‘rin · ${u.total} ball · oxirgi faollik: ${h(u.day||'yo‘q')}</small></div><button class="g" data-x>Yopish</button></div>
+  <section class="s"><h3>Parol</h3><p class="m">${u.given?`Siz bergan parol: <b style="color:#fff;font-family:monospace">${show?h(u.given):'••••••••'}</b> <button type="button" class="g" id="eye" style="padding:5px 10px">${show?'Yashirish':'Ko‘rsatish'}</button>`:'O‘quvchi parolni o‘zi qo‘ygan. Uni ko‘rib bo‘lmaydi, lekin yangisini berishingiz mumkin.'}</p>
+    <form data-a="a_user_pass" class="row"><input name="password" placeholder="Yangi parol (bo‘sh qolsa o‘zi yaratadi)" aria-label="Yangi parol" minlength="6" maxlength="72" autocomplete="off" style="flex:2"><button>Parolni tiklash</button></form></section>
+  <section class="s"><h3>Reyting</h3><form data-a="a_user_score"><div class="row"><label>Test<input name="test" type="number" value="${u.test}" required></label><label>Masala<input name="task" type="number" value="${u.task}" required></label><label>Qo‘shimcha<input name="bonus" type="number" value="${u.bonus}" required></label></div><button>Ballni saqlash</button></form>
+    <form data-a="a_user_move" class="row" style="margin-top:10px"><input name="place" type="number" min="1" max="${D.users.length}" value="${u.place}" aria-label="Reytingdagi o‘rni" required><button class="b">Shu o‘ringa ko‘chirish</button></form><small>Ko‘chirishda farq qo‘shimcha ball bilan to‘ldiriladi. Keyin boshqalar ball yig‘sa, o‘rni yana o‘zgaradi.</small></section>
+  <section class="s"><h3>Muzlatish ${u.frozen?`<small>❄️ ${h(u.frozen)}</small>`:''}</h3><form data-a="a_user_freeze" class="row"><select name="days" aria-label="Muddat"><option value="1">1 kun</option><option value="3">3 kun</option><option value="7" selected>1 hafta</option><option value="30">30 kun</option><option value="-1">Muddatsiz</option></select><button class="b">Muzlatish</button>${u.frozen?'<button type="button" class="g" id="thaw">Muzdan ochish</button>':''}</form></section>
+  <section class="s"><h3>Ma’lumotlari</h3><form data-a="a_user_edit"><div class="row"><input name="name" value="${h(u.name)}" aria-label="Ism" maxlength="30" required><input name="surname" value="${h(u.surname)}" aria-label="Familiya" maxlength="30" required></div><input name="login" value="${h(u.login)}" placeholder="Login" aria-label="Login" autocomplete="off" maxlength="20"><button>Saqlash</button></form></section>
+  <section class="s row"><button class="g" id="zero">Natijalarni nollash</button><button class="d" id="del">O‘quvchini o‘chirish</button></section>`;
+  const nm=u.name+' '+u.surname,q=s=>$('dlg').querySelector(s);
+  q('[data-x]').onclick=()=>$('dlg').close();
+  if(q('#eye'))q('#eye').onclick=()=>{show=!show;dialog()};
+  if(q('#thaw'))q('#thaw').onclick=()=>api({a:'a_user_freeze',id:cur,days:0},'Akkaunt ochildi');
+  q('#zero').onclick=()=>confirm(nm+': barcha ballari va yechgan masalalari nollansinmi?')&&api({a:'a_user_reset',id:cur},'Nollandi');
+  q('#del').onclick=()=>confirm(nm+' butunlay o‘chirilsinmi? Buni qaytarib bo‘lmaydi.')&&api({a:'a_user_del',id:cur},'O‘quvchi o‘chirildi');
+  const done={a_user_pass:'Yangi parol o‘rnatildi',a_user_score:'Ball saqlandi',a_user_move:'O‘rni o‘zgardi',a_user_freeze:'Akkaunt muzlatildi',a_user_edit:'Saqlandi'};
+  $('dlg').querySelectorAll('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const a=f.dataset.a;if(a==='a_user_pass'){if(!confirm(nm+': parol almashtirilsinmi? Eski parol ishlamay qoladi.'))return;show=true}api({a,id:cur,...Object.fromEntries(new FormData(f))},done[a])});
+}
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+function ed(id){const q=D.questions.find(x=>x.id===id);edit=id;$('ft').textContent='Savolni tahrirlash';$('t').value=q.t;$('q').value=q.q;q.o.forEach((o,i)=>$('o'+i).value=o);$('ans').value=q.a;$('e').value=q.e;$('cancel').hidden=false;$('f').scrollIntoView()}
+function stop(){edit='';$('ft').textContent='Savol qo‘shish';$('f').reset();$('cancel').hidden=true}
+$('cancel').onclick=stop;$('find').oninput=$('flt').onchange=()=>draw();$('reload').onclick=()=>api({},'Yangilandi');
+$('exit').onclick=()=>{sessionStorage.removeItem(SK);location.reload()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('on',x===b);$(x.dataset.tab).hidden=x!==b}));
+async function enter(){if(await api()){sessionStorage.setItem(SK,pass);$('login').hidden=true;$('panel').hidden=false}else{sessionStorage.removeItem(SK);pass=''}}
+$('login').onsubmit=e=>{e.preventDefault();pass=$('pw').value;enter()};
+$('f').onsubmit=async e=>{e.preventDefault();if(await api({a:'a_save',id:edit,t:$('t').value,q:$('q').value,o:[0,1,2,3].map(i=>$('o'+i).value),ans:$('ans').value,e:$('e').value},'Savol saqlandi'))stop()};
 $('csv').onclick=()=>{
   const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}; // Excel formula sifatida o‘qimasin
-  const rows=[['Login','Ism','Familiya','Umumiy ball','Test','Masala','Darslar','Oxirgi faollik'],...D.users.map(u=>[u.login,u.name,u.surname,u.total,u.test,u.task,u.done,u.day])];
+  const rows=[['O‘rin','Login','Ism','Familiya','Umumiy ball','Test','Masala','Qo‘shimcha','Darslar','Oxirgi faollik','Muzlatilgan'],...D.users.map(u=>[u.place,u.login,u.name,u.surname,u.total,u.test,u.task,u.bonus,u.done,u.day,u.frozen])];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv'}));a.download='natijalar.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('t').innerHTML=TOPICS.map(t=>`<option value="${t.id}">${t.id}. ${h(t.title)}</option>`).join('');
+if(pass)enter();
 </script></body></html>

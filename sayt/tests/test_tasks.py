@@ -8,9 +8,9 @@ js = "const d=require('./data.js');process.stdout.write(JSON.stringify(d.TASKS))
 tasks = json.loads(subprocess.run(["node", "-e", js], cwd=root, capture_output=True, check=True).stdout.decode("utf-8"))
 bad = []
 for t in tasks:
-    s, r = json.loads(run_task(t["start"], t["test"])), json.loads(run_task(t["sol"], t["test"]))
-    if s["ok"]: bad.append(t["id"] + ": boshlang'ich kod o'tib ketdi")
-    if not r["ok"]: bad.append(f"{t['id']}: yechim o'tmadi {r}")
+    s, r = run_task(t["start"], t["test"]), run_task(t["sol"], t["test"])
+    if s[2]: bad.append(t["id"] + ": boshlang'ich kod o'tib ketdi")
+    if not r[2]: bad.append(f"{t['id']}: yechim o'tmadi {r}")
 print(len(tasks), "ta masala tekshirildi")
 print("\n".join(bad) or "HAMMASI TO'G'RI")
 sys.exit(bool(bad))

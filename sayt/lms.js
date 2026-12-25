@@ -1,7 +1,7 @@
 (()=>{
 const TK='pm_token', PD='pm_pending';
 let token=localStorage.getItem(TK), me=null, board=[], tab='total';
-const api=async d=>{const r=await fetch('api.php',{method:'POST',body:JSON.stringify({token,...d})});const x=await r.text();let j;try{j=JSON.parse(x)}catch(e){throw new Error('Server javobi noto‘g‘ri (kod '+r.status+')')}if(j.error)throw new Error(j.error);return j};
+const api=async d=>{const r=await fetch('api.php',{method:'POST',body:JSON.stringify({token,...d})});const x=await r.text();let j;try{j=JSON.parse(x)}catch(e){throw new Error('Server javobi noto‘g‘ri (kod '+r.status+')')}if(j.error){const e=new Error(j.error);e.code=j.code;if(j.code==='frozen'&&!document.querySelector('.gate'))frozen(j.error);throw e}return j};
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const cache=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 function setMe(j){me=j;state.xp=j.total;state.streak=j.streak;state.name=j.name;state.solved=j.solved;cache();updateChrome()}
@@ -16,7 +16,7 @@ async function flush(){
     try{j=await api(p[0])}catch(e){if(e.message!=='id')throw e} // 'id': savol o'chirilgan, navbatdan olib tashlaymiz
     localStorage.setItem(PD,JSON.stringify(pending().slice(1)));
     if(j){setMe(j);if(j.delta)spawnXPPopup(j.delta)}
-  }}catch(e){if(e.message==='auth')expired();else toast('Aloqa yo‘q, ball keyinroq yuboriladi')}
+  }}catch(e){if(e.message==='auth')expired();else if(!e.code)toast('Aloqa yo‘q, ball keyinroq yuboriladi')}
   busy=false;
 }
 function send(d){localStorage.setItem(PD,JSON.stringify([...pending(),{a:'answer',...d}]));flush()}
@@ -35,6 +35,11 @@ const _check=checkTask; window.checkTask=async()=>{full(false);const r=await _ch
 const _sol=showSol; window.showSol=()=>{if(!state.solved.includes(curTask)){if(!confirm('Javobni ko‘rsangiz, bu masala uchun ball berilmaydi. Ko‘rasizmi?'))return;send({k:'view',id:curTask})}_sol()};
 
 function forget(){token=null;me=null;synced=null;localStorage.removeItem(TK);localStorage.removeItem(PD);localStorage.removeItem(KEY);localStorage.removeItem(DK);state=defState();last=snap();qSession=null}
+function frozen(msg){
+  const g=document.createElement('div');g.className='gate';
+  g.innerHTML=`<div class="box text-center"><div class="text-5xl">❄️</div><p class="text-sm text-slate-200 mt-4" role="alert">${esc(msg)}</p><button class="big">Qayta tekshirish</button><button class="big" style="background:#1b2440">Boshqa akkauntga kirish</button></div>`;
+  const[a,b]=g.querySelectorAll('button');a.onclick=()=>location.reload();b.onclick=()=>{forget();gate('login')};document.body.append(g);
+}
 function expired(){token=null;localStorage.removeItem(TK);if(!document.querySelector('.gate'))gate('login','Seans tugagan, qayta kiring')}
 async function enter(merge){
   const j=await api({a:'me'});
@@ -72,18 +77,18 @@ function gate(mode,msg=''){
     }
     g.remove();render()}catch(x){f.querySelector('.err').textContent=x instanceof TypeError?'Internet aloqasini tekshiring':x.message}b.disabled=false};
 }
-async function load(){try{board=(await api({a:'board'})).list}catch(e){if(e.message==='auth')expired();else toast('Reytingni yuklab bo‘lmadi')}if(view==='rating')render()}
+async function load(){try{board=(await api({a:'board'})).list}catch(e){if(e.message==='auth')expired();else if(!e.code)toast('Reytingni yuklab bo‘lmadi')}if(view==='rating')render()}
 window.ratingTab=t=>{tab=t;render()}; window.editName=()=>{if(me)gate('edit')};
 window.logout=async()=>{if(pending().length&&!confirm('Yuborilmagan ballar bor, chiqsangiz yo‘qoladi. Chiqasizmi?'))return;try{await sync();await api({a:'logout'})}catch(e){}forget();go('dashboard');gate('login')};
 function rating(){
   const l=[...board].sort((a,b)=>b[tab]-a[tab]);
-  return `<div class="space-y-3"><div class="row"><div class="flex-1 min-w-0"><b class="text-white">${me?esc(me.name+' '+me.surname):''}</b><div class="text-xs text-slate-400">Test ${me?.test??0}, masala ${me?.task??0}</div></div><button class="px-3 py-3 text-sm text-cyan-300 font-bold" onclick="editName()">Tahrirlash</button><button class="px-3 py-3 text-sm text-rose-300 font-bold" onclick="logout()">Chiqish</button></div>
+  return `<div class="space-y-3"><div class="row"><div class="flex-1 min-w-0"><b class="text-white">${me?esc(me.name+' '+me.surname):''}</b><div class="text-xs text-slate-400">Test ${me?.test??0}, masala ${me?.task??0}${me?.bonus?`, qo‘shimcha ${me.bonus}`:''}</div></div><button class="px-3 py-3 text-sm text-cyan-300 font-bold" onclick="editName()">Tahrirlash</button><button class="px-3 py-3 text-sm text-rose-300 font-bold" onclick="logout()">Chiqish</button></div>
   <div class="tabs">${[['total','Umumiy'],['test','Test'],['task','Masala']].map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="ratingTab('${k}')">${n}</button>`).join('')}</div>
   ${l.map((u,i)=>`<div class="row ${u.me?'me':''}"><b class="w-8 text-center">${['🥇','🥈','🥉'][i]||i+1}</b><span class="flex-1 min-w-0 truncate">${esc(u.name+' '+u.surname)}</span><b class="text-emerald-300">${u[tab]}</b></div>`).join('')||'<p class="text-slate-400 text-sm">Hali natija yo‘q.</p>'}
   <p class="text-xs text-slate-400">To‘g‘ri test +10, xato −5. Masala +25, xato urinish −5 (bir marta). Qayta ishlashga ball yo‘q.</p></div>`;
 }
 VIEW_ORDER.push('rating');
-const _render=render; window.render=()=>{if(view!=='rating'){_render();if(view==='practice')editor();return}document.getElementById('app').innerHTML=rating()};
+const _render=render; window.render=()=>{if(view!=='rating'){_render();if(view==='practice'){editor();warmPy()}return}document.getElementById('app').innerHTML=rating()};
 const _go=go; window.go=(v,el)=>{_go(v,el);if(v==='rating'){document.getElementById('hdr-title').textContent='Reyting';document.getElementById('hdr-sub').textContent='Barcha o‘quvchilar';load()}};
 
 // kod muharriri
@@ -109,6 +114,6 @@ const _goFull=window.go;window.go=(v,el)=>{full(false);_goFull(v,el)};
   try{(await api({a:'questions'})).questions.forEach(q=>QUIZZES.push(q))}catch(e){}
   render();
   if(!token)return gate('login');
-  try{await enter();render()}catch(e){if(e.message==='auth')expired();else toast('Serverga ulanib bo‘lmadi')}
+  try{await enter();render()}catch(e){if(e.message==='auth')expired();else if(!e.code)toast('Serverga ulanib bo‘lmadi')}
 })();
 })();

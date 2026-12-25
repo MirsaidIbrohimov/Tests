@@ -55,6 +55,34 @@ const err = async (d, re) => assert.match((await call(d)).error || 'XATO CHIQMAD
     assert.ok((await call({ a: 'login', login: 'eski talaba', password: 'parol123' })).token);
     for (const u of (await adm({ a: 'a_list' })).users) await adm({ a: 'a_user_del', id: u.id });
   }
+  // reyting, muzlatish, parol (admin)
+  const U = {};
+  for (const n of ['a1x', 'b2x', 'c3x']) U[n] = (await call({ a: 'register', name: n, surname: 'R', login: n, password: 'parol123' })).token;
+  const list = async () => (await adm({ a: 'a_list' })).users, idOf = async n => (await list()).find(u => u.login === n).id, order = async () => (await list()).map(u => u.login).join();
+  const [A, B, C] = [await idOf('a1x'), await idOf('b2x'), await idOf('c3x')];
+  await adm({ a: 'a_user_score', id: A, test: 30, task: 50, bonus: 0 }); await adm({ a: 'a_user_score', id: B, test: 40, task: 0, bonus: '1' });
+  assert.equal(await order(), 'a1x,b2x,c3x');
+  await err({ pass: 'test-parol-123', a: 'a_user_score', id: A, test: 'x', task: 0, bonus: 0 }, /butun son/);
+  for (const [id, place, want] of [[C, 1, 'c3x,a1x,b2x'], [C, 2, 'a1x,c3x,b2x'], [B, 2, 'a1x,b2x,c3x'], [A, 3, 'b2x,c3x,a1x'], [A, 2, 'b2x,a1x,c3x'], [C, 99, 'b2x,a1x,c3x'], [C, 2, 'b2x,c3x,a1x']]) {
+    await adm({ a: 'a_user_move', id, place }); assert.equal(await order(), want, `${id} -> ${place}`);
+  }
+  assert.deepEqual((await call({ a: 'board', token: U.a1x })).list.map(u => u.name).join(), 'b2x,c3x,a1x');
+  const q9 = QUIZZES[9], b0 = (await call({ a: 'me', token: U.a1x })).total;
+  assert.equal((await call({ a: 'answer', token: U.a1x, k: 'q', id: qid(q9), pick: q9.a })).total, b0 + 10, 'tuzatishdan keyin ham ball yig‘iladi');
+  await adm({ a: 'a_user_freeze', id: A, days: 7 });
+  let fz = await call({ a: 'me', token: U.a1x }); assert.equal(fz.code, 'frozen'); assert.match(fz.error, /gacha muzlatilgan/);
+  await err({ a: 'login', login: 'a1x', password: 'parol123' }, /muzlatilgan/); await err({ a: 'login', login: 'a1x', password: 'boshqa12' }, /noto/);
+  await adm({ a: 'a_user_freeze', id: A, days: -1 }); assert.equal((await list()).find(u => u.id === A).frozen, 'muddatsiz');
+  await adm({ a: 'a_user_freeze', id: A, days: 0 }); assert.equal((await call({ a: 'me', token: U.a1x })).name, 'a1x');
+  assert.equal((await list()).find(u => u.id === A).given, '', 'o‘quvchi qo‘ygan parol ko‘rinmaydi');
+  await adm({ a: 'a_user_pass', id: A, password: 'yangi-77' }); assert.equal((await list()).find(u => u.id === A).given, 'yangi-77');
+  assert.ok((await call({ a: 'login', login: 'a1x', password: 'yangi-77' })).token);
+  await err({ pass: 'test-parol-123', a: 'a_user_edit', id: A, name: 'a1x', surname: 'R', login: 'b2x' }, /band/);
+  assert.equal((await adm({ a: 'a_user_edit', id: A, name: 'Yangi', surname: 'Ism', login: 'yangi1' })).users.find(u => u.id === A).login, 'yangi1');
+  await adm({ a: 'a_user_reset', id: A }); assert.equal((await list()).find(u => u.id === A).total, 0);
+  await err({ a: 'a_user_freeze', id: B, days: 1, pass: '' }, /Parol/);
+  assert.ok(!JSON.stringify(await call({ a: 'board', token: U.b2x })).match(/yangi-77|"id"|login/), 'reytingda maxfiy maydon yo‘q');
+  for (const id of [A, B, C]) await adm({ a: 'a_user_del', id });
   // bir vaqtda 25 ta ro'yxatdan o'tish
   await Promise.all(Array.from({ length: 25 }, (_, i) => call({ a: 'register', name: 'N' + i, surname: 'S', login: 'user' + i, password: 'parol123' })));
   assert.equal((await adm({ a: 'a_list' })).users.length, 25);

@@ -20,7 +20,7 @@ register_shutdown_function(function () {
 });
 
 function out($d) { echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
-function fail($m) { out(['error'=>$m]); }
+function fail($m, $code = null) { out(['error'=>$m] + ($code ? ['code'=>$code] : [])); }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('Faqat POST so‘rov qabul qilinadi');
 $raw = file_get_contents('php://input', false, null, 0, 65537);
@@ -58,7 +58,20 @@ load();
 function stats($u) {
   $t = 0; $m = 0;
   foreach ($u['a'] as $k => $p) { if ($k[0] === 'q') $t += $p; else $m += $p; }
-  return ['name'=>$u['name'], 'surname'=>$u['surname'], 'test'=>$t, 'task'=>$m, 'total'=>$t + $m];
+  $j = ($u['adj'] ?? []) + ['test'=>0, 'task'=>0, 'bonus'=>0]; // admin tuzatishlari
+  $t += $j['test']; $m += $j['task'];
+  return ['name'=>$u['name'], 'surname'=>$u['surname'], 'test'=>$t, 'task'=>$m, 'bonus'=>$j['bonus'], 'total'=>$t + $m + $j['bonus']];
+}
+function ranking() { // reyting tartibi: umumiy ball, teng bo'lsa admin belgilagan tartib (tb)
+  global $db; $l = [];
+  foreach ($db['users'] as $id => $u) $l[] = [(string)$id, stats($u)['total'], $u['tb'] ?? 0];
+  usort($l, function ($x, $y) { return [$y[1], $y[2]] <=> [$x[1], $x[2]]; });
+  return $l;
+}
+const FOREVER = 4102444800; // muddatsiz muzlatish
+function checkFrozen($u) {
+  $f = $u['frozen'] ?? 0;
+  if ($f > time()) fail('Akkauntingiz '.($f >= FOREVER ? 'vaqtincha' : date('d.m.Y H:i', $f).' gacha').' muzlatilgan. O‘qituvchingizga murojaat qiling', 'frozen');
 }
 function streak($u) { return ($u['day'] ?? '') >= date('Y-m-d', strtotime('yesterday')) ? ($u['streak'] ?? 0) : 0; }
 function mine($id) {
@@ -76,6 +89,7 @@ function uid() {
   global $db; $h = hash('sha256', raw('token'));
   $id = $db['tokens'][$h] ?? null;
   if ($id === null || !isset($db['users'][$id])) fail('auth');
+  checkFrozen($db['users'][$id]);
   return (string)$id;
 }
 function dropTokens($id, $keep) { // foydalanuvchining eng yangi $keep ta seansini qoldiradi
@@ -134,6 +148,7 @@ if ($a === 'login') {
     if ($u['fails'] >= 5) { $u['fails'] = 0; $u['until'] = time() + 60; }
     save(); fail('Login yoki parol noto‘g‘ri');
   }
+  checkFrozen($u);
   unset($u['fails'], $u['until']); $tk = newToken($id); save(); out(['token'=>$tk]);
 }
 if ($a === 'logout') { unset($db['tokens'][hash('sha256', raw('token'))]); save(); out(['ok'=>true]); }
@@ -173,7 +188,7 @@ if ($a === 'progress') { // tugatilgan darslar va eng yaxshi test natijalari
 }
 if ($a === 'board') {
   $me = uid(); $l = [];
-  foreach ($db['users'] as $id => $u) $l[] = stats($u) + ['done'=>count($u['done'] ?? []), 'me'=>(string)$id === $me];
+  foreach (ranking() as $r) { $u = $db['users'][$r[0]]; $l[] = stats($u) + ['done'=>count($u['done'] ?? []), 'me'=>$r[0] === $me]; }
   out(['list'=>$l]);
 }
 
@@ -196,13 +211,53 @@ if ($a === 'a_save') {
 }
 if ($a === 'a_del') { unset($db['questions'][$id]); save(); }
 if ($a === 'a_user_del' && isset($db['users'][$id])) { dropTokens($id, 0); unset($db['users'][$id]); save(); }
-if ($a === 'a_user_reset' && isset($db['users'][$id])) { $db['users'][$id]['a'] = []; save(); }
+if ($a === 'a_user_reset' && isset($db['users'][$id])) { $db['users'][$id]['a'] = []; unset($db['users'][$id]['adj'], $db['users'][$id]['tb']); save(); }
 if ($a === 'a_user_pass' && isset($db['users'][$id])) {
-  $p = (string)random_int(10000000, 99999999);
+  $p = raw('password') === '' ? (string)random_int(10000000, 99999999) : password();
+  // O'quvchining o'z paroli faqat xesh ko'rinishida saqlanadi; admin bergan parolni esa admin keyin ham ko'ra oladi
+  $db['users'][$id]['given'] = $p;
   $db['users'][$id]['pw'] = password_hash($p, PASSWORD_DEFAULT);
   unset($db['users'][$id]['fails'], $db['users'][$id]['until']); dropTokens($id, 0); save();
   $extra = ['newPass'=>$p];
 }
+if ($a === 'a_user_edit' && isset($db['users'][$id])) {
+  list($n, $s) = names($id); $lg = low(str('login', 61)); $u = &$db['users'][$id];
+  if ($lg !== ($u['login'] ?? '')) {
+    $lg = loginName(); $f = findLogin($lg);
+    if ($f !== null && $f !== $id) fail('Bu login band');
+    $u['login'] = $lg;
+  }
+  $u['name'] = $n; $u['surname'] = $s; unset($u); save();
+}
+if ($a === 'a_user_score' && isset($db['users'][$id])) {
+  $u = $db['users'][$id]; unset($u['adj']); $own = stats($u); $adj = [];
+  foreach (['test', 'task', 'bonus'] as $k) {
+    if (!preg_match('/^-?\d{1,6}$/', raw($k))) fail('Ball butun son bo‘lsin (ko‘pi bilan 6 xonali)');
+    $adj[$k] = (int)raw($k) - $own[$k];
+  }
+  $db['users'][$id]['adj'] = $adj; save();
+}
+if ($a === 'a_user_move' && isset($db['users'][$id])) { // reytingda kerakli o'ringa qo'yadi: farqni bonus ball bilan to'ldiradi
+  $l = ranking(); $cur = 0;
+  foreach ($l as $r) if ($r[0] === $id) $cur = $r[1];
+  $l = array_values(array_filter($l, function ($r) use ($id) { return $r[0] !== $id; }));
+  $i = max(1, min(count($l) + 1, (int)raw('place'))) - 1;
+  $hi = $l[$i - 1][1] ?? null; $lo = $l[$i][1] ?? null; $new = $cur;
+  if ($lo !== null && $cur <= $lo) $new = ($hi === null || $hi - $lo >= 2) ? $lo + 1 : $lo;
+  if ($hi !== null && $cur >= $hi) $new = ($lo === null || $hi - $lo >= 2) ? $hi - 1 : $lo;
+  $u = &$db['users'][$id];
+  $u['adj'] = ($u['adj'] ?? []) + ['test'=>0, 'task'=>0, 'bonus'=>0]; $u['adj']['bonus'] += $new - $cur; unset($u);
+  array_splice($l, $i, 0, [[$id, $new, 0]]);
+  foreach ($l as $k => $r) $db['users'][$r[0]]['tb'] = count($l) - $k;
+  save();
+}
+if ($a === 'a_user_freeze' && isset($db['users'][$id])) { // days: 0 - ochish, -1 - muddatsiz
+  $d = (int)raw('days');
+  if ($d < -1 || $d > 3650) fail('Muddat noto‘g‘ri');
+  if ($d === 0) unset($db['users'][$id]['frozen']); else $db['users'][$id]['frozen'] = $d === -1 ? FOREVER : time() + $d * 86400;
+  save();
+}
 $l = [];
-foreach ($db['users'] as $uid => $u) $l[] = stats($u) + ['id'=>(string)$uid, 'login'=>$u['login'] ?? '', 'n'=>count($u['a']), 'done'=>count($u['done'] ?? []), 'streak'=>streak($u), 'day'=>$u['day'] ?? ''];
+foreach (ranking() as $r) { $uid = $r[0]; $u = $db['users'][$uid]; $f = $u['frozen'] ?? 0; $l[] = stats($u) + ['id'=>(string)$uid, 'login'=>$u['login'] ?? '', 'n'=>count($u['a']), 'done'=>count($u['done'] ?? []), 'streak'=>streak($u), 'day'=>$u['day'] ?? '', 'given'=>$u['given'] ?? '',
+  'frozen'=>$f <= time() ? '' : ($f >= FOREVER ? 'muddatsiz' : date('d.m.Y H:i', $f).' gacha')]; }
 out(['users'=>$l, 'questions'=>array_values($db['questions'])] + $extra);

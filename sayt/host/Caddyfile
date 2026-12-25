@@ -11,8 +11,12 @@
 		Referrer-Policy same-origin
 		-Server
 	}
-	@code path / *.html *.js *.css *.py
+	@code {
+		path / *.html *.js *.css *.py
+		not path /py/*
+	}
 	header @code Cache-Control no-cache
+	header /py/* Cache-Control "public, max-age=604800"
 	@hidden path_regexp ^/(data(/|$)|tests/|host/|test\.php$|(.*/)?\.[^/]|Dockerfile$)
 	respond @hidden 404
 	@php path *.php

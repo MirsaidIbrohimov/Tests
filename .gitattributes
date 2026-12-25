@@ -2,3 +2,4 @@
 Caddyfile text eol=lf
 Dockerfile text eol=lf
 *.conf text eol=lf
+sayt/py/*.js -text

@@ -1,48 +1,29 @@
 """Masala tekshiruvchisi: o'quvchi kodini ishga tushiradi va natijani tekshiradi.
-Brauzerda Pyodide ichida (runner.js), testlarda esa oddiy Python'da ishlaydi."""
-import builtins, contextlib, io, json, traceback
+Brauzerda Brython (runner.js), testlarda oddiy Python'da ham ishlaydi."""
+
+HELP = {
+    "SyntaxError": "yozilishida xato: qavs, qo'shtirnoq yoki : belgisini tekshiring",
+    "IndentationError": "qator boshidagi bo'sh joylar (4 ta probel) noto'g'ri",
+    "NameError": "bunday nom yaratilmagan yoki xato yozilgan",
+    "TypeError": "qiymat turi mos emas (masalan, matn bilan sonni qo'shish)",
+    "ValueError": "qiymat noto'g'ri, masalan int('abc')",
+    "IndexError": "ro'yxatda bunday indeks yo'q",
+    "KeyError": "lug'atda bunday kalit yo'q",
+    "ZeroDivisionError": "nolga bo'lib bo'lmaydi",
+    "AttributeError": "obyektda bunday metod yoki atribut yo'q",
+}
 
 
-class _Out(io.StringIO):
-    LIMIT = 20000
-
-    def write(self, s):
-        if self.tell() + len(s) > self.LIMIT:
-            raise RuntimeError("Juda ko'p matn chiqarildi (cheksiz sikl emasmi?)")
-        return super().write(s)
-
-
-def run_task(code, test, stdin="20"):
-    out, lines = _Out(), iter(stdin.split("\n"))
-
-    def fake_input(prompt=""):
-        print(prompt, end="")
-        try:
-            value = next(lines)
-        except StopIteration:
-            raise EOFError("input() uchun qiymat qolmadi") from None
-        print(value)
-        return value
-
-    ns, error, ok = {"__name__": "__main__"}, "", False
-    real_input, builtins.input = builtins.input, fake_input
-    try:
-        with contextlib.redirect_stdout(out):
-            exec(compile(code, "main.py", "exec"), ns)
-    except BaseException as e:
-        tb = [f for f in traceback.extract_tb(e.__traceback__) if f.filename == "main.py"]
-        line = e.lineno if isinstance(e, SyntaxError) else (tb[-1].lineno if tb else None)
-        error = (f"{line}-qator: " if line else "") + f"{type(e).__name__}: {getattr(e, 'msg', None) or e}"
-    finally:
-        builtins.input = real_input
-    text = out.getvalue()
-    if not error and test:
-        try:
-            with contextlib.redirect_stdout(io.StringIO()):
-                ok = bool(eval(test, {**ns, "out": text, "src": code, "raises": _raises}))
-        except BaseException:
-            ok = False
-    return json.dumps({"out": text, "error": error, "ok": ok})
+def _describe(e):
+    name, line, tb = type(e).__name__, None, e.__traceback__
+    if isinstance(e, SyntaxError):
+        line = e.lineno
+    while tb:
+        if tb.tb_frame.f_code.co_filename == "main.py":
+            line = tb.tb_lineno
+        tb = tb.tb_next
+    msg = (f"{line}-qator: " if line else "") + name + ": " + str(getattr(e, "msg", None) or e)
+    return msg + ("\n(" + HELP[name] + ")" if name in HELP else "")
 
 
 def _raises(exc, fn, *args):
@@ -51,3 +32,40 @@ def _raises(exc, fn, *args):
     except exc:
         return True
     return False
+
+
+def run_task(code, test, stdin="20"):
+    chunks, size, lines = [], [0], stdin.split("\n")
+
+    def write(s):
+        size[0] += len(s)
+        if size[0] > 20000:
+            raise RuntimeError("Juda ko'p matn chiqarildi (cheksiz sikl emasmi?)")
+        chunks.append(s)
+
+    def fake_print(*args, sep=" ", end="\n", file=None, flush=False):
+        write((" " if sep is None else sep).join([str(a) for a in args]) + ("\n" if end is None else end))
+
+    def fake_input(prompt=""):
+        write(str(prompt))
+        if not lines:
+            raise EOFError("input() uchun qiymat qolmadi")
+        value = lines.pop(0)
+        write(value + "\n")
+        return value
+
+    ns = {"__name__": "__main__", "print": fake_print, "input": fake_input}
+    error, ok = "", False
+    try:
+        exec(compile(code, "main.py", "exec"), ns)
+    except BaseException as e:
+        error = _describe(e)
+    out = "".join(chunks)
+    if not error and test:
+        try:
+            env = dict(ns)
+            env.update({"out": out, "src": code, "raises": _raises})
+            ok = bool(eval(test, env))
+        except BaseException:
+            ok = False
+    return out, error, ok

@@ -977,8 +977,9 @@ function ins(s) {
 function resetCode() { const act = TASKS.find(t=>t.id===curTask); const ed = document.getElementById("code-editor"); if (ed && act) { ed.value = act.start; ed.dispatchEvent(new Event("input")); delete state.code[act.id]; save(); } }
 function showHint() { const act = TASKS.find(t=>t.id===curTask); const o = document.getElementById("out"); o.className = "rounded-2xl border border-amber-400/40 bg-amber-500/10 text-amber-200 p-3.5 text-xs font-mono whitespace-pre-wrap fade-up"; o.textContent = "💡 Yordam: " + act.hint; }
 function showSol() { const act = TASKS.find(t=>t.id===curTask); const ed = document.getElementById("code-editor"); ed.value = act.sol; ed.dispatchEvent(new Event("input")); toast("Namuna yechim qo'yildi"); }
-// Python alohida oqimda (runner.js). Birinchi marta ~10 MB yuklanadi, keyin brauzer keshidan olinadi.
+// Python (Brython, ~250 KB) alohida oqimda ishlaydi (runner.js). "Amaliyot" ochilganda oldindan yuklanadi.
 let pyWorker = null, pySeq = 0, pyBusy = false;
+function warmPy() { if (!pyWorker) { pyWorker = new Worker("runner.js"); pyWorker.postMessage({ warm: true }); } }
 function runPy(code, test) {
   return new Promise((res, rej) => {
     const id = ++pySeq;
@@ -1013,7 +1014,7 @@ async function execTask(test) {
   if (pyBusy) return null;
   const id = curTask;
   pyBusy = true;
-  showOut("info", pyWorker ? "⏳ Bajarilmoqda..." : "⏳ Python yuklanmoqda (birinchi marta biroz vaqt oladi)...");
+  showOut("info", "⏳ Tekshirilmoqda...");
   try {
     const r = await runPy(document.getElementById("code-editor").value, test);
     return view === "practice" && curTask === id ? r : null; // boshqa sahifaga o'tib ketgan
