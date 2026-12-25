@@ -1,0 +1,21 @@
+{
+	admin off
+	auto_https off
+}
+:{$PORT:8000} {
+	root * /srv
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy same-origin
+		-Server
+	}
+	@code path / *.html *.js *.css *.py
+	header @code Cache-Control no-cache
+	@hidden path_regexp ^/(data(/|$)|tests/|host/|test\.php$|(.*/)?\.[^/]|Dockerfile$)
+	respond @hidden 404
+	@php path *.php
+	php_fastcgi @php 127.0.0.1:9000
+	file_server
+}

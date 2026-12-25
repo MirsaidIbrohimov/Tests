@@ -1,10 +1,10 @@
-// API testlari. Ishga tushirish: node tests/api.test.js  (PHP yo'li: PHP=/yo'l/php)
+// API testlari. Ishga tushirish: node tests/api.test.js  (PHP yo'li: PHP=/yo'l/php; tayyor bo'sh server: API_URL=http://.../api.php)
 const { spawn } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert');
 const { QUIZZES, qid } = require('../data.js');
-const root = path.join(__dirname, '..'), port = 8100 + Math.floor(Math.random() * 800), url = `http://127.0.0.1:${port}/api.php`;
+const root = path.join(__dirname, '..'), port = 8100 + Math.floor(Math.random() * 800), url = process.env.API_URL || `http://127.0.0.1:${port}/api.php`;
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lms-'));
 assert.equal(fs.readFileSync(path.join(root, 'answers.php'), 'utf8'), require('./build-answers.js'), 'answers.php eskirgan: node tests/build-answers.js');
-const php = spawn(process.env.PHP || 'php', [...(process.env.PHP_ARGS || '').split(' ').filter(Boolean), '-S', `127.0.0.1:${port}`, '-t', root],
+const php = process.env.API_URL ? { kill() {} } : spawn(process.env.PHP || 'php', [...(process.env.PHP_ARGS || '').split(' ').filter(Boolean), '-S', `127.0.0.1:${port}`, '-t', root],
   { env: { ...process.env, DATA_DIR: dir, ADMIN_PASSWORD: 'test-parol-123' }, stdio: 'ignore' });
 const call = async d => (await fetch(url, { method: 'POST', body: JSON.stringify(d) })).json();
 const err = async (d, re) => assert.match((await call(d)).error || 'XATO CHIQMADI', re);
