@@ -2,8 +2,8 @@
 <html lang="uz" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
-  <title>PyMaster LMS — Python O'rganish Platformasi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>PyMaster LMS — Python O'rganish Platformasi</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 11l5 5-5 5M17 21h6' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -256,7 +256,7 @@
 
   <div class="relative z-10 flex min-h-screen">
     <!-- Desktop Sidebar -->
-    <aside class="hidden lg:flex lg:flex-col w-68 xl:w-72 fixed inset-y-0 left-0 z-30 glass-card !rounded-none !border-y-0 !border-l-0 border-r border-slate-700/40">
+    <aside class="hidden lg:flex lg:flex-col w-72 fixed inset-y-0 left-0 z-30 glass-card !rounded-none !border-y-0 !border-l-0 border-r border-slate-700/40">
       <div class="p-5 flex items-center gap-3 border-b border-slate-700/35">
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
           <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
@@ -278,20 +278,20 @@
         </button>
         <button data-view="quizzes" class="nav-btn btn-press w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-          Testlar (690+)
+          Testlar
         </button>
         <button data-view="practice" class="nav-btn btn-press w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-          Amaliyot (16)
+          Amaliyot
         </button>
 <button data-view="rating" class="nav-btn btn-press relative z-10 flex items-center"><span style="font-size:18px">🏆</span><span>Reyting</span></button>
       </nav>
 
-      <!-- Sidebar XP Card -->
+      <!-- Sidebar ball kartasi -->
       <div class="p-4 m-3.5 rounded-2xl bg-slate-900/60 border border-slate-700/40">
         <div class="flex items-center justify-between text-xs mb-2">
-          <span class="text-slate-400 font-medium">Jami XP</span>
-          <span id="sb-xp" class="font-extrabold text-emerald-400">0 XP</span>
+          <span class="text-slate-400 font-medium">Jami ball</span>
+          <span id="sb-xp" class="font-extrabold text-emerald-400">0 ball</span>
         </div>
         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
           <div id="sb-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 transition-all duration-700 ease-out" style="width:0%"></div>
@@ -304,7 +304,7 @@
     </aside>
 
     <!-- Main Area -->
-    <div class="flex-1 lg:pl-68 xl:pl-72 flex flex-col min-w-0">
+    <div class="flex-1 lg:pl-72 flex flex-col min-w-0">
       <!-- Top Glass Header -->
       <header class="sticky top-0 z-20 glass-card !rounded-none !border-x-0 !border-t-0 px-4 lg:px-8 py-3 flex items-center justify-between">
         <div class="flex items-center gap-3 min-w-0">
@@ -317,8 +317,8 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="bumpFont(-1)" title="Shriftni kichiklashtirish" class="btn-press w-8 h-8 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs font-bold text-slate-300 hover:text-white">A-</button>
-          <button onclick="bumpFont(1)" title="Shriftni kattalashtirish" class="btn-press w-8 h-8 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs font-bold text-slate-300 hover:text-white">A+</button>
+          <button onclick="bumpFont(-1)" title="Shriftni kichiklashtirish" aria-label="Shriftni kichiklashtirish" class="btn-press w-8 h-8 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs font-bold text-slate-300 hover:text-white">A-</button>
+          <button onclick="bumpFont(1)" title="Shriftni kattalashtirish" aria-label="Shriftni kattalashtirish" class="btn-press w-8 h-8 rounded-xl bg-slate-800/80 border border-slate-700/60 text-xs font-bold text-slate-300 hover:text-white">A+</button>
           <span class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-extrabold text-emerald-300 flex items-center gap-1">
             <span>⚡</span><span id="hdr-xp">0</span>
           </span>
@@ -359,13 +359,13 @@
   </nav>
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl glass-card border-indigo-400/40 text-xs font-bold text-white opacity-0 pointer-events-none transition-all duration-300"></div>
+  <div id="toast" role="status" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl glass-card border-indigo-400/40 text-xs font-bold text-white opacity-0 pointer-events-none transition-all duration-300"></div>
 
   <!-- Custom Reset Modal -->
   <div id="modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="glass-card rounded-3xl p-6 max-w-sm w-full fade-up">
       <h3 class="text-white font-extrabold text-base mb-2">Progressni tozalash</h3>
-      <p class="text-xs text-slate-300 mb-5 leading-relaxed">Barcha tugatilgan darslar, test natijalari, XP va yechilgan masalalar o'chiriladi. Davom etasizmi?</p>
+      <p class="text-xs text-slate-300 mb-5 leading-relaxed">Tugatilgan darslar, eng yaxshi test natijalari, xatolar ro'yxati va yozgan kodlaringiz tozalanadi. Reytingdagi ballar o'zgarmaydi. Davom etasizmi?</p>
       <div class="flex justify-end gap-2">
         <button id="m-cancel" class="btn-press px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-200">Bekor qilish</button>
         <button id="m-ok" class="btn-press px-4 py-2 rounded-xl bg-rose-600 text-xs font-bold text-white">Ha, tozalash</button>
@@ -373,182 +373,12 @@
     </div>
   </div>
 
+<script src="data.js"></script>
 <script>
-// ==================== 23 TA MAVZU ====================
-const TOPICS = [
-  { id:1, cat:"Asoslar", title:"Sintaksis, o'zgaruvchilar va kommentariyalar", what:"O'zgaruvchi — ma'lumotni xotirada saqlaydigan nomlangan quti. Python'da uning turini alohida yozish shart emas.", rules:["O'zgaruvchi nomi harf yoki _ bilan boshlanadi, raqam bilan emas.","Konstantalar katta harflarda yoziladi: PI = 3.14.","Bir qatorli izoh # bilan boshlanadi.","int(), float(), str(), bool() — turni o'zgartirish funksiyalari."], mistake:"int('12.5') ValueError beradi! Avval float(), keyin int() qiling. bool('False') esa True qaytaradi.", code:`MAX_USERS = 100\nism = "Ali"\nyosh = int("20")\nprint(type(yosh))          # <class 'int'>\nprint(isinstance(yosh, int)) # True` },
-  { id:2, cat:"Asoslar", title:"Stringlar va formatlash", what:"String (str) — qo'shtirnoq ichidagi o'zgarmas (immutable) belgilar ketma-ketligi.", rules:["Indekslash 0 dan boshlanadi, oxirgi belgi -1.","Slicing: s[start:stop:step], teskari: s[::-1].","f-string eng qulay formatlash: f'Salom, {ism}!'.","Metodlar: upper(), lower(), strip(), split(), join(), replace(), find()."], mistake:"find() matn topilmasa -1 qaytaradi, index() esa ValueError chiqaradi.", code:`matn = "  Python LMS  "\ntoza = matn.strip()\nprint(toza[::-1])      # SML nohtyP\nprint(toza.split())    # ['Python', 'LMS']\nprint(f"Salom, {toza}!")` },
-  { id:3, cat:"Asoslar", title:"Sonlar va operatorlar", what:"Python'da sonlar int (butun), float (kasr) va complex (3+4j) turlariga bo'linadi.", rules:["/ har doim float qaytaradi (10 / 2 == 5.0).","// butun qismini oladi, % qoldiqni, ** darajani.","Mantiqiy operatorlar: and, or, not.","Falsy qiymatlar: 0, '', [], {}, (), None, False."], mistake:"-7 // 2 natijasi -3 emas, -4 bo'ladi (pastga yaxlitlaydi).", code:`print(10 / 2)      # 5.0\nprint(7 // 2)      # 3\nprint(10 % 3)      # 1\nprint(2 ** 3)      # 8\nprint(bool(" "))   # True` },
-  { id:4, cat:"Asoslar", title:"Shartli operatorlar va Control Flow", what:"Shartlarga qarab dastur qaysi yo'ldan borishini belgilaydigan if, elif, else tuzilmalari.", rules:["Tenglikni tekshirish: == (qiymat berish = emas!).","Har bir if/elif/else qatori : bilan tugaydi.","Ternary operator: a if shart else b.","match-case (Python 3.10+) ko'p variantlarni tekshiradi."], mistake:"if x = 5: SyntaxError! To'g'risi: if x == 5:", code:`yosh = 19\nholat = "Voyaga yetgan" if yosh >= 18 else "Yosh"\nprint(holat)\n\nkod = 200\nmatch kod:\n    case 200: print("OK")\n    case _:   print("Xato")` },
-  { id:5, cat:"Asoslar", title:"while sikli", what:"Berilgan shart True bo'lib turguncha kod blokini qayta-qayta bajaruvchi sikl.", rules:["break — sikldan butunlay chiqib ketadi.","continue — joriy qadamni tashlab keyingisiga o'tadi.","pass — bo'sh joy to'ldiruvchi operator.","while-else — sikl break'siz tugasa else ishlaydi."], mistake:"Hisoblagichni (i += 1) oshirishni unutsangiz cheksiz sikl hosil bo'ladi.", code:`i = 0\nwhile i < 4:\n    i += 1\n    if i == 2:\n        continue\n    print(i)` },
-  { id:6, cat:"Asoslar", title:"for sikli va range()", what:"Ketma-ketliklar (list, str, range) elementlari bo'yicha navbat bilan aylanuvchi sikl.", rules:["range(stop) 0 dan stop-1 gacha sonlar beradi.","range(start, stop, step) da stop kirmaydi.","Teskari sanash uchun step manfiy (-1) bo'ladi.","Ichma-ich sikllar jadvallar va naqshlar uchun qulay."], mistake:"range(5, 1) bo'sh bo'ladi, chunki default step = +1.", code:`for i in range(1, 5):\n    print("*" * i)\n\nfor i in range(3, 0, -1):\n    print(i, end=" ") # 3 2 1` },
-  { id:7, cat:"Tuzilmalar", title:"Ro'yxatlar (List) — 1-qism", what:"List — tartiblangan, o'zgaruvchan (mutable) va takroriy elementlarni saqlaydigan to'plam.", rules:["append(x) oxiriga bitta, extend() bir nechta element qo'shadi.","insert(i, x) ko'rsatilgan indeksga qo'shadi.","remove(x) qiymat bo'yicha, pop(i) indeks bo'yicha o'chiradi.","len(), min(), max(), sum() tayyor funksiyalari bor."], mistake:"a.append([3, 4]) list ichiga list qo'shadi; elementlarni alohida qo'shish uchun extend() ishlating.", code:`sonlar = [10, 20, 30]\nsonlar.append(40)\noxirgi = sonlar.pop()\nprint(len(sonlar), sum(sonlar))` },
-  { id:8, cat:"Tuzilmalar", title:"Ro'yxatlar (List) — 2-qism", what:"Ro'yxatlarni saralash, list comprehension va map/filter/reduce kabi kuchli usullar.", rules:["sort() asl listni o'zgartiradi va None qaytaradi.","sorted() yangi saralangan list qaytaradi.","List comprehension: [x**2 for x in range(5)].","filter() shartga mos elementlarni ajratib oladi."], mistake:"yangi = eski.sort() deb yozish xato — yangi ning qiymati None bo'ladi!", code:`nums = [3, 1, 4, 2]\nprint(sorted(nums))\nkv = [x*x for x in nums if x > 1]\nprint(kv)` },
-  { id:9, cat:"Tuzilmalar", title:"Tuple va unpacking", what:"Tuple — tartiblangan, lekin o'zgarmas (immutable) ma'lumot tuzilmasi.", rules:["Bitta elementli tuple oxirida vergul shart: (5,).","Unpacking: a, b = (10, 20).","*rest qolgan elementlarni list qilib yig'adi.","Tuple list'ga qaraganda tezroq va xavfsizroq."], mistake:"t = (5) bu tuple emas, oddiy int! To'g'risi: t = (5,).", code:`bitta = (5,)\na, *rest, z = (1, 2, 3, 4, 5)\nprint(a, rest, z)` },
-  { id:10, cat:"Tuzilmalar", title:"Set (To'plamlar)", what:"Set — takrorlanmas (unique) va tartiblanmagan elementlar to'plami.", rules:["Bo'sh set yaratish: set() ({} bo'sh dict!).","discard(x) element yo'q bo'lsa xato bermaydi.","Amallar: | (union), & (intersection), - (difference).","frozenset — o'zgarmas set turi."], mistake:"Set ichiga list qo'yib bo'lmaydi, chunki list unhashable.", code:`a = {1, 2, 3}\nb = {3, 4, 5}\nprint(a | b)  # {1, 2, 3, 4, 5}\nprint(a & b)  # {3}` },
-  { id:11, cat:"Tuzilmalar", title:"Dictionary (Lug'atlar)", what:"Kalit: qiymat (key-value) juftliklarini tez qidirish uchun mo'ljallangan tuzilma.", rules:["d.get('k', default) KeyError bermaydi.","keys(), values(), items() metodlari.","Dict comprehension: {x: x*x for x in range(4)}.","Kalitlar takrorlanmas va hashable bo'lishi shart."], mistake:"d['yoq'] KeyError chiqaradi; xavfsiz murojaat uchun d.get('yoq') ishlating.", code:`user = {"name": "Ali", "age": 22}\nprint(user.get("city", "Buxoro"))\nkv = {x: x**2 for x in range(1, 4)}` },
-  { id:12, cat:"Funksiyalar", title:"Funksiyalar — 1-qism", what:"Qayta-qayta ishlatish uchun def kalit so'zi bilan nomlangan kod bloklari.", rules:["return qiymat qaytaradi; bo'lmasa None qaytadi.","Default parametrlar oddiy parametrlardan keyin yoziladi.","Docstring funksiyani hujjatlash uchun ishlatiladi.","Positional argumentlar keyword argumentlardan oldin keladi."], mistake:"Default parametr sifatida bo'sh list [] bermang!", code:`def salom(ism, til="uz"):\n    """Foydalanuvchiga salom beradi."""\n    return f"Salom, {ism}!" if til=="uz" else f"Hi, {ism}!"\n\nprint(salom("Dilnoza"))` },
-  { id:13, cat:"Funksiyalar", title:"Funksiyalar — 2-qism", what:"Moslashuvchan argumentlar (*args, **kwargs), ko'rinish doirasi (scope) va lambda funksiyalar.", rules:["*args argumentlarni tuple qilib yig'adi.","**kwargs kalit-qiymat argumentlarni dict qilib yig'adi.","LEGB qoidasi: Local -> Enclosing -> Global -> Built-in.","lambda — bir qatorli anonim funksiya."], mistake:"Funksiya ichida global o'zgaruvchini o'zgartirish uchun global kalit so'zi kerak.", code:`def yigindi(*args):\n    return sum(args)\n\nkv = lambda x: x ** 2\nprint(yigindi(1, 2, 3), kv(5))` },
-  { id:14, cat:"Funksiyalar", title:"Exception handling", what:"Dastur kutilmagan xato tufayli to'xtab qolmasligi uchun try/except mexanizmi.", rules:["try — xato chiqishi mumkin kod.","except — xatoni ushlab qayta ishlaydi.","else — xato chiqmaganda ishlaydi.","finally — har qanday holatda albatta bajariladi."], mistake:"Bo'sh except: yozishdan qoching, aniq xato turini (masalan ValueError) ko'rsating.", code:`try:\n    x = int("10") / 2\nexcept ZeroDivisionError:\n    print("0 ga bo'lib bo'lmaydi")\nfinally:\n    print("Tugadi")` },
-  { id:15, cat:"Funksiyalar", title:"Modullar va paketlar", what:"Kodni tartibli saqlash uchun .py fayllar (modullar) va __init__.py ga ega papkalar (paketlar).", rules:["import modul yoki from modul import qism.","__name__ == '__main__' fayl bevosita ishlaganda True.","__init__.py papkani paketga aylantiradi.","venv — loyiha uchun alohida virtual muhit."], mistake:"Faylingizni math.py yoki random.py deb nomlamang, standart modulni to'sib qo'yadi!", code:`import math as m\nif __name__ == "__main__":\n    print(m.sqrt(25))` },
-  { id:16, cat:"Funksiyalar", title:"Fayllar bilan ishlash", what:"Matn, CSV va JSON fayllarini open() va with context manager orqali o'qish va yozish.", rules:["'r' o'qish, 'w' qayta yozish, 'a' oxiriga qo'shish, 'x' yangi yaratish.","with open(...) faylni avtomatik yopadi.","json.dump() / json.load() JSON fayllar uchun.","utf-8 kodirovkasini ko'rsatish o'zbek harflari uchun muhim."], mistake:"'w' rejimi eski ma'lumotni o'chirib yuboradi! Oxiriga qo'shish uchun 'a' ishlating.", code:`import json\ndata = {"ism": "Ali", "ball": 95}\nwith open("data.json", "w", encoding="utf-8") as f:\n    json.dump(data, f, ensure_ascii=False)` },
-  { id:17, cat:"Git", title:"Git va GitHub asoslari", what:"Kod versiyalarini kuzatish (Git) va internetda jamoaviy saqlash (GitHub) tizimlari.", rules:["git init — yangi repository boshlash.","git add . — o'zgarishlarni staging'ga olish.","git commit -m 'xabar' — tarixga saqlash.","git push / git pull — GitHub'ga yuborish / olish."], mistake:"venv/ va __pycache__/ papkalarini .gitignore ga yozishni unutmang!", code:`git init\ngit add .\ngit commit -m "Dars boshlandi"\ngit push -u origin main` },
-  { id:18, cat:"OOP", title:"OOP — Class va Object", what:"Class — shablon (chizma), Object — o'sha shablon asosida yaratilgan haqiqiy nusxa.", rules:["__init__(self, ...) obyekt yaratilganda avtomatik ishlaydi.","self — yaratilgan joriy obyektga ishora.","@classmethod cls oladi, @staticmethod self/cls olmaydi.","Instance atributlari har bir obyektga alohida."], mistake:"Metodning birinchi parametri self ni yozishni unutish eng ko'p uchraydigan xato.", code:`class Talaba:\n    def __init__(self, ism):\n        self.ism = ism\n    def salom(self):\n        return f"Salom, {self.ism}!"` },
-  { id:19, cat:"OOP", title:"Encapsulation va Property", what:"Ma'lumotlarni himoyalash (public, _protected, __private) va @property orqali nazoratli murojaat.", rules:["name — public, _name — protected, __name — private.","__attr name mangling bilan _ClassName__attr ga aylanadi.","@property metodni atribut kabi o'qishga imkon beradi.","@x.setter qiymat o'zgartirishni tekshiradi."], mistake:"Python'da qat'iy yashirin private yo'q, __x shunchaki nomini o'zgartiradi.", code:`class Hisob:\n    def __init__(self, b):\n        self.__b = b\n    @property\n    def balans(self):\n        return self.__b` },
-  { id:20, cat:"OOP", title:"Inheritance (Meros olish)", what:"Bola class ota classning atribut va metodlarini meros olib, kengaytirishi yoki o'zgartirishi.", rules:["class Bola(Ota): ko'rinishida meros olinadi.","super() ota class metodini chaqiradi.","Method overriding — ota metodini qayta yozish.","issubclass(Bola, Ota) meros munosabatini tekshiradi."], mistake:"Ota __init__ ni chaqirmoqchi bo'lsangiz super().__init__(...) yozing.", code:`class Hayvon:\n    def ovoz(self): return "Tovush"\nclass It(Hayvon):\n    def ovoz(self): return "Vov-vov!"\nprint(issubclass(It, Hayvon)) # True` },
-  { id:21, cat:"OOP", title:"Multiple inheritance va Mixin", what:"Bitta class bir nechta ota classdan meros olishi va C3 linearization MRO tartibi.", rules:["Class.__mro__ metod qidirish tartibini ko'rsatadi.","Diamond problem MRO orqali hal qilinadi.","Mixin — kichik qayta ishlatiluvchi funksional class.","HAS-A munosabat uchun Composition afzal."], mistake:"Chuqur multiple inheritance kodni murakkablashtiradi, Mixin yoki Composition ishlating.", code:`class A: pass\nclass B(A): pass\nclass C(A): pass\nclass D(B, C): pass\nprint(D.__mro__)` },
-  { id:22, cat:"OOP", title:"Polymorphism va Abstract Class", what:"Bir xil metod nomi bilan turli obyektlarda turlicha ishlash va ABC shartnomalari.", rules:["Duck typing: obyektning turiga emas, metodlariga qaraydi.","from abc import ABC, abstractmethod.","Abstract classdan to'g'ridan-to'g'ri obyekt yaratilmaydi.","Bola class barcha @abstractmethod larni yozishi shart."], mistake:"Abstract metodni yozmasdan obyekt yaratsangiz TypeError chiqadi.", code:`from abc import ABC, abstractmethod\nclass Shakl(ABC):\n    @abstractmethod\n    def yuza(self): pass` },
-  { id:23, cat:"OOP", title:"Magic / Dunder metodlar", what:"Ikki pastki chiziqli (__nom__) maxsus metodlar obyektlarga Python operatorlari bilan ishlashni o'rgatadi.", rules:["__str__ foydalanuvchi uchun, __repr__ dasturchi uchun.","__len__ len(obj) funksiyasini yoqadi.","__call__ obyektni funksiya kabi chaqirishga imkon beradi.","__eq__, __lt__, __gt__ taqqoslash operatorlari uchun."], mistake:"print(obj) avval __str__ ni qidiradi; agar yo'q bo'lsa __repr__ ni ishlatadi.", code:`class Kitob:\n    def __init__(self, nom, bet):\n        self.nom, self.bet = nom, bet\n    def __len__(self): return self.bet` }
-];
-
-// ==================== 690+ SAVOL BANKI (HAR BIR MAVZUDA 30 TA) ====================
-const BASE_QUIZZES = [
-  { t:1, q:"Python'da o'zgaruvchi yaratish uchun qaysi kalit so'z ishlatiladi?", o:["var","let","Hech qanday kalit so'z kerak emas","dim"], a:2, e:"Qiymat berilgan zahoti o'zgaruvchi yaratiladi: x = 5." },
-  { t:1, q:"Qaysi o'zgaruvchi nomi TO'G'RI?", o:["2ism","mening-ismim","ism_1","class"], a:2, e:"Nom raqam bilan boshlanmaydi va tire (-) ishlatilmaydi." },
-  { t:1, q:"Bir qatorli izoh qaysi belgi bilan boshlanadi?", o:["//","#","/*","--"], a:1, e:"Python'da izoh # bilan yoziladi." },
-  { t:1, q:"bool('') natijasi nima?", o:["True","False","None","0"], a:1, e:"Bo'sh matn '' Falsy (False) hisoblanadi." },
-  { t:2, q:"'Python'[0] natijasi nima?", o:["'P'","'y'","'n'","Xato"], a:0, e:"Indekslash 0 dan boshlanadi." },
-  { t:2, q:"'salom'[::-1] natijasi qanday?", o:["'salom'","'molas'","'s'","'m'"], a:1, e:"[::-1] matnni teskari aylantiradi." },
-  { t:2, q:"'abc'.upper() natijasi nima?", o:["'abc'","'Abc'","'ABC'","None"], a:2, e:"upper() barcha harflarni katta qiladi." },
-  { t:2, q:"'olma,banan'.split(',') natijasi?", o:["['olma', 'banan']","('olma', 'banan')","'olma banan'","2"], a:0, e:"split(',') listga ajratadi." },
-  { t:3, q:"10 / 2 natijasi va turi?", o:["5 (int)","5.0 (float)","'5' (str)","2 (int)"], a:1, e:"/ Python 3 da har doim float qaytaradi." },
-  { t:3, q:"7 // 2 natijasi nechchi?", o:["3.5","4","3","1"], a:2, e:"// butun qismini oladi." },
-  { t:3, q:"10 % 3 natijasi?", o:["3","1","0","3.3"], a:1, e:"10 ni 3 ga bo'lganda 1 qoldiq qoladi." },
-  { t:4, q:"Tenglikni tekshirish operatori?", o:["=","==","===","eq"], a:1, e:"== tenglikni tekshiradi." },
-  { t:4, q:"if qatori oxirida qaysi belgi bo'ladi?", o:[";",":","{","then"], a:1, e:"if/elif/else ikki nuqta (:) bilan tugaydi." },
-  { t:4, q:"'A' if 5 > 3 else 'B' natijasi?", o:["'A'","'B'","True","Xato"], a:0, e:"5 > 3 True bo'lgani uchun 'A' qaytadi." },
-  { t:5, q:"Siklni butunlay to'xtatuvchi so'z?", o:["continue","pass","break","stop"], a:2, e:"break sikldan darhol chiqadi." },
-  { t:5, q:"Joriy qadamni tashlab o'tuvchi so'z?", o:["break","continue","exit","return"], a:1, e:"continue keyingi qadamga o'tkazadi." },
-  { t:6, q:"list(range(3)) natijasi?", o:["[1, 2, 3]","[0, 1, 2]","[0, 1, 2, 3]","[3]"], a:1, e:"0 dan 3 gacha (3 kirmaydi)." },
-  { t:6, q:"Teskari sanash uchun qaysi range() to'g'ri?", o:["range(5, 0)","range(5, 0, -1)","range(0, 5, -1)","range(-5)"], a:1, e:"Manfiy step (-1) bilan teskari sanaydi." },
-  { t:7, q:"List oxiriga element qo'shadigan metod?", o:["add()","push()","append()","insert()"], a:2, e:"append(x) oxiriga qo'shadi." },
-  { t:7, q:"sum([1, 2, 3]) natijasi?", o:["3","6","123","[6]"], a:1, e:"Elementlar yig'indisi = 6." },
-  { t:8, q:"a = [3, 1, 2]; b = a.sort() — b qiymati?", o:["[1, 2, 3]","[3, 2, 1]","None","Xato"], a:2, e:"sort() None qaytaradi." },
-  { t:9, q:"Bitta elementli tuple qanday yoziladi?", o:["(5)","(5,)","[5]","{5}"], a:1, e:"Vergul qo'yish shart: (5,)." },
-  { t:10, q:"Bo'sh set qanday yaratiladi?", o:["{}","set()","[]","()"], a:1, e:"{} bo'sh dict, set() bo'sh set." },
-  { t:11, q:"Kalit bo'lmasa KeyError bermaydigan metod?", o:["d[k]","d.get(k)","d.pop(k)","d.del(k)"], a:1, e:"get() xavfsiz murojaat qiladi." },
-  { t:12, q:"return yozilmagan funksiya nima qaytaradi?", o:["0","False","None","''"], a:2, e:"Avtomatik None qaytaradi." },
-  { t:13, q:"*args funksiya ichida qaysi turda?", o:["list","tuple","dict","set"], a:1, e:"*args tuple bo'ladi." },
-  { t:14, q:"Har doim ishlaydigan exception bloki?", o:["try","except","else","finally"], a:3, e:"finally har qanday holatda ishlaydi." },
-  { t:15, q:"Papkani paket qiladigan fayl?", o:["main.py","__init__.py","app.py","mod.py"], a:1, e:"__init__.py papkani paket qiladi." },
-  { t:16, q:"Faylni avtomatik yopadigan konstruksiya?", o:["with open(...)","try open(...)","if open(...)","for open(...)"], a:0, e:"with context manager faylni yopadi." },
-  { t:17, q:"Keraksiz fayllarni Git'dan yashiruvchi fayl?", o:["README.md",".gitignore","index.py",".git"], a:1, e:".gitignore fayllarni e'tiborsiz qoldiradi." },
-  { t:18, q:"Obyekt yaratilganda ishlaydigan metod?", o:["__init__","__start__","__main__","__new_obj__"], a:0, e:"__init__ konstruktor." },
-  { t:19, q:"Metodni atribut kabi o'qish dekoratori?", o:["@staticmethod","@property","@classmethod","@getter"], a:1, e:"@property getter yaratadi." },
-  { t:20, q:"Ota class metodini chaqirish funksiyasi?", o:["parent()","base()","super()","ota()"], a:2, e:"super() ota classga murojaat qiladi." },
-  { t:21, q:"MRO tartibini ko'rsatuvchi atribut?", o:["__order__","__mro__","__path__","__list__"], a:1, e:"Class.__mro__ tartibni beradi." },
-  { t:22, q:"Abstract class moduli?", o:["oop","abstract","abc","meta"], a:2, e:"from abc import ABC, abstractmethod." },
-  { t:23, q:"len(obj) chaqirilganda ishlaydigan metod?", o:["__size__","__count__","__len__","__length__"], a:2, e:"__len__ dunder metodi." }
-];
-
-function buildQuizBank() {
-  const bank = [...BASE_QUIZZES];
-  TOPICS.forEach(tp => {
-    const t = tp.id;
-    const needed = 30 - bank.filter(q => q.t === t).length;
-    for (let k = 1; k <= needed; k++) {
-      let q = "", o = [], a = 0, e = "";
-      if (t === 1) {
-        const n = 2 + k;
-        if (k % 3 === 0) { q = `x = ${n}; type(str(x)) natijasi?`; o = ["<class 'int'>","<class 'str'>","<class 'float'>","<class 'bool'>"]; a = 1; e = "str() matn turiga o'tkazadi."; }
-        else if (k % 3 === 1) { q = `int("${n * 4}") natijasi?`; o = [`"${n*4}"`,`${n*4}`,`${n*4}.0`,"ValueError"]; a = 1; e = "int() matndagi butun sonni int qiladi."; }
-        else { q = `isinstance(${n}, int) natijasi?`; o = ["True","False","int","None"]; a = 0; e = `${n} butun son bo'lgani uchun True.`; }
-      } else if (t === 2) {
-        const ws = ["python","dastur","kitob","maktab","salom","dunyo","olma","anor","osmon","yulduz"];
-        const w = ws[k % ws.length];
-        if (k % 3 === 0) { q = `len("${w}") natijasi?`; o = [`${w.length-1}`,`${w.length}`,`${w.length+1}`,"0"]; a = 1; e = `"${w}" da ${w.length} ta belgi bor.`; }
-        else if (k % 3 === 1) { q = `"${w}"[-1] natijasi?`; o = [`'${w[0]}'`,`'${w[w.length-1]}'`,`'${w[1]}'`,"IndexError"]; a = 1; e = "-1 oxirgi belgini oladi."; }
-        else { q = `"${w}".upper() natijasi?`; o = [`'${w}'`,`'${w.toUpperCase()}'`,`'${w[0].toUpperCase()+w.slice(1)}'`,"None"]; a = 1; e = "upper() katta harfga o'giradi."; }
-      } else if (t === 3) {
-        const x = k + 4, y = 2 + (k % 4);
-        if (k % 3 === 0) { const r = Math.floor(x/y); q = `${x} // ${y} natijasi?`; o = [`${r}`,`${r+1}`,`${(x/y).toFixed(1)}`,`${x%y}`]; a = 0; e = `Butun bo'lish: ${x} // ${y} = ${r}.`; }
-        else if (k % 3 === 1) { const r = x%y; q = `${x} % ${y} natijasi?`; o = [`${Math.floor(x/y)}`,`${r}`,`${r+1}`,`${x}`]; a = 1; e = `Qoldiq: ${x} % ${y} = ${r}.`; }
-        else { const b = 2 + (k % 5); q = `${b} ** 2 natijasi?`; o = [`${b*2}`,`${b*b}`,`${b+2}`,`${b-2}`]; a = 1; e = `${b} ning kvadrati ${b*b}.`; }
-      } else if (t === 4) {
-        const x = k + 1, ev = x % 2 === 0;
-        q = `x = ${x}; "Juft" if x % 2 == 0 else "Toq" natijasi?`;
-        o = ["Juft","Toq","True","False"]; a = ev ? 0 : 1;
-        e = `${x} ${ev ? "juft" : "toq"} son.`;
-      } else if (t === 5) {
-        const lim = 2 + (k % 6);
-        q = `i = 0; while i < ${lim}: i += 1 — oxirida i nechchi?`;
-        o = [`${lim-1}`,`${lim}`,`${lim+1}`,"0"]; a = 1; e = `Sikl tugaganda i = ${lim}.`;
-      } else if (t === 6) {
-        const st = 1 + (k % 3), en = st + 3 + (k % 4);
-        q = `len(range(${st}, ${en})) nechchi?`;
-        o = [`${en-st-1}`,`${en-st}`,`${en-st+1}`,`${en}`]; a = 1; e = `range(${st}, ${en}) da ${en-st} ta element bor.`;
-      } else if (t === 7) {
-        const len = 2 + (k % 5), arr = Array.from({length:len}, (_, i) => i + k);
-        q = `len([${arr.join(", ")}]) natijasi?`;
-        o = [`${len-1}`,`${len}`,`${len+1}`,`${arr[0]}`]; a = 1; e = `Ro'yxatda ${len} ta element bor.`;
-      } else if (t === 8) {
-        const n = 2 + (k % 5);
-        q = `sorted([${n+2}, ${n}, ${n+1}]) natijasi?`;
-        o = [`[${n}, ${n+1}, ${n+2}]`,`[${n+2}, ${n+1}, ${n}]`,"None",`[${n+2}, ${n}, ${n+1}]`]; a = 0; e = "sorted() o'sish tartibida saralaydi.";
-      } else if (t === 9) {
-        const v = k + 1;
-        q = `t = (${v}, ${v+1}, ${v+2}); t[1] natijasi?`;
-        o = [`${v}`,`${v+1}`,`${v+2}`,"TypeError"]; a = 1; e = "1-indeks ikkinchi elementni qaytaradi.";
-      } else if (t === 10) {
-        const v = k;
-        q = `len({${v}, ${v}, ${v+1}, ${v+1}}) natijasi?`;
-        o = ["4","3","2","1"]; a = 2; e = "Set takroriy elementlarni olib tashlaydi.";
-      } else if (t === 11) {
-        q = `d = {"a": ${k}}; d.get("yoq", 0) natijasi?`;
-        o = ["None","0","KeyError",`${k}`]; a = 1; e = "Kalit topilmasa default (0) qaytadi.";
-      } else if (t === 12) {
-        const v = k + 2;
-        q = `def f(x): return x + ${v} — f(3) natijasi?`;
-        o = [`${v+2}`,`${v+3}`,`${v*3}`,"None"]; a = 1; e = `3 + ${v} = ${v+3}.`;
-      } else if (t === 13) {
-        const v = k + 1;
-        q = `f = lambda x: x * ${v} — f(2) natijasi?`;
-        o = [`${v+2}`,`${v*2}`,`${v}`,"None"]; a = 1; e = `2 * ${v} = ${v*2}.`;
-      } else {
-        const r = tp.rules[(k - 1) % tp.rules.length];
-        if (k % 3 === 0) {
-          q = `"${tp.title}" mavzusiga oid qaysi qoida TO'G'RI?`;
-          o = [r, "Har qator oxirida ; qo'yish majburiy", "Bu Python 3 da olib tashlangan", "Faqat float bilan ishlaydi"]; a = 0; e = r;
-        } else if (k % 3 === 1) {
-          q = `"${tp.title}" bo'yicha qaysi ogohlantirish to'g'ri? (${k})`;
-          o = ["Hech qanday cheklov yo'q", tp.mistake, "Izohlar dasturni sekinlashtiradi", "Faqat Windows'da ishlaydi"]; a = 1; e = tp.mistake;
-        } else {
-          q = `"${tp.title}" ning asosiy vazifasi qaysi? (${k})`;
-          o = [tp.what, "CSS ranglarini o'zgartirish", "HTML jadval yaratish", "OS qayta o'rnatish"]; a = 0; e = tp.what;
-        }
-      }
-      bank.push({ t, q, o, a, e });
-    }
-  });
-  return bank;
-}
-const QUIZZES = buildQuizBank();
-
-// ==================== 16 TA AMALIYOT (8 DEBUG + 8 SOLVE) ====================
-const TASKS = [
-  { id:"d1", type:"debug", title:"1. Debug: input() va int()", desc:"Yoshga 1 qo'shganda TypeError chiqmasligi uchun input() ni int() ga o'tkazing.", start:`yosh = input("Yosh: ")\nprint(yosh + 1)`, hint:"yosh = int(input('Yosh: '))", sol:`yosh = int(input("Yosh: "))\nprint(yosh + 1)`, ok: c => c.includes("int(") },
-  { id:"d2", type:"debug", title:"2. Debug: if tenglik va :", desc:"Tenglikni tekshirish va ikki nuqta (:) xatosini tuzating.", start:`x = 5\nif x = 5\n    print("Besh")`, hint:"== va qator oxirida : ishlating.", sol:`x = 5\nif x == 5:\n    print("Besh")`, ok: c => c.includes("==") && /if\s+.*:/.test(c) },
-  { id:"d3", type:"debug", title:"3. Debug: sort() tuzog'i", desc:"Kod None chiqaryapti. Yangi saralangan list olish uchun sorted() ishlating.", start:`sonlar = [3, 1, 2]\nnatija = sonlar.sort()\nprint(natija)`, hint:"natija = sorted(sonlar)", sol:`sonlar = [3, 1, 2]\nnatija = sorted(sonlar)\nprint(natija)`, ok: c => c.includes("sorted(") },
-  { id:"d4", type:"debug", title:"4. Debug: Dict KeyError", desc:"'city' kaliti yo'q. KeyError bermasdan o'qish uchun .get() ishlating.", start:`user = {"name": "Ali"}\nprint(user["city"])`, hint:`user.get("city", "Noma'lum")`, sol:`user = {"name": "Ali"}\nprint(user.get("city", "Noma'lum"))`, ok: c => c.includes(".get(") },
-  { id:"d5", type:"debug", title:"5. Debug: Bitta elementli tuple", desc:"t oddiy int bo'lib qoldi. Tuple bo'lishi uchun vergul qo'shing.", start:`t = (7)\nprint(type(t))`, hint:"t = (7,)", sol:`t = (7,)\nprint(type(t))`, ok: c => /\(\s*7\s*,\s*\)/.test(c) },
-  { id:"d6", type:"debug", title:"6. Debug: Bo'sh set yaratish", desc:"{} bo'sh dict yaratadi. Bo'sh set yaratadigan qiling.", start:`s = {}\nprint(type(s))`, hint:"s = set()", sol:`s = set()\nprint(type(s))`, ok: c => c.includes("set()") },
-  { id:"d7", type:"debug", title:"7. Debug: OOP self", desc:"__init__ metodida self parametri tushib qolgan.", start:`class Kitob:\n    def __init__(nom):\n        self.nom = nom`, hint:"def __init__(self, nom):", sol:`class Kitob:\n    def __init__(self, nom):\n        self.nom = nom`, ok: c => /def\s+__init__\s*\(\s*self\s*,\s*nom\s*\)/.test(c) },
-  { id:"d8", type:"debug", title:"8. Debug: Funksiya return", desc:"Funksiya None qaytaryapti. Natijani return bilan qaytaring.", start:`def qosh(a, b):\n    c = a + b`, hint:"return c yoki return a + b", sol:`def qosh(a, b):\n    return a + b`, ok: c => c.includes("return") },
-
-  { id:"s1", type:"solve", title:"1. Masala: Salomlashish", desc:"'ism' o'zgaruvchisi yaratib f-string bilan 'Salom, Ali!' chiqaring.", start:`ism = "Ali"\n# print() yozing\n`, hint:`print(f"Salom, {ism}!")`, sol:`ism = "Ali"\nprint(f"Salom, {ism}!")`, ok: c => c.includes("print") && (c.includes("f\"") || c.includes("f'")) },
-  { id:"s2", type:"solve", title:"2. Masala: Matnni teskari qilish", desc:"slicing [::-1] bilan so'zni teskari chiqaring.", start:`soz = "python"\n`, hint:`print(soz[::-1])`, sol:`soz = "python"\nprint(soz[::-1])`, ok: c => c.includes("[::-1]") },
-  { id:"s3", type:"solve", title:"3. Masala: Juft sonlar (range)", desc:"for va range() bilan 2 dan 10 gacha juft sonlarni chiqaring.", start:`# for i in range(...)\n`, hint:`for i in range(2, 11, 2): print(i)`, sol:`for i in range(2, 11, 2):\n    print(i)`, ok: c => c.includes("for ") && c.includes("range(") },
-  { id:"s4", type:"solve", title:"4. Masala: Ro'yxat yig'indisi", desc:"sum() funksiyasi bilan sonlar yig'indisini chiqaring.", start:`sonlar = [5, 10, 15]\n`, hint:`print(sum(sonlar))`, sol:`sonlar = [5, 10, 15]\nprint(sum(sonlar))`, ok: c => c.includes("sum(") },
-  { id:"s5", type:"solve", title:"5. Masala: List Comprehension", desc:"1 dan 5 gacha sonlarning kvadratlaridan list yarating.", start:`kv = \nprint(kv)`, hint:`kv = [x**2 for x in range(1, 6)]`, sol:`kv = [x**2 for x in range(1, 6)]\nprint(kv)`, ok: c => /\[.*for\s+.*in\s+range\(/.test(c) },
-  { id:"s6", type:"solve", title:"6. Masala: Kattasini topish", desc:"Ikkita son qabul qilib kattasini qaytaruvchi katta(a, b) yozing.", start:`def katta(a, b):\n    # kodingiz\n`, hint:`return a if a > b else b`, sol:`def katta(a, b):\n    return a if a > b else b`, ok: c => c.includes("def katta") && c.includes("return") },
-  { id:"s7", type:"solve", title:"7. Masala: Lambda kvadrat", desc:"Sonni kvadratga oshiruvchi lambda funksiya yozing.", start:`kv = lambda x: \nprint(kv(4))`, hint:`kv = lambda x: x ** 2`, sol:`kv = lambda x: x ** 2\nprint(kv(4))`, ok: c => c.includes("lambda") },
-  { id:"s8", type:"solve", title:"8. Masala: Magic __len__", desc:"Kitob classiga sahifalar sonini qaytaruvchi __len__ yozing.", start:`class Kitob:\n    def __init__(self, bet):\n        self.bet = bet\n`, hint:`def __len__(self): return self.bet`, sol:`class Kitob:\n    def __init__(self, bet):\n        self.bet = bet\n    def __len__(self):\n        return self.bet`, ok: c => c.includes("def __len__(self)") && c.includes("return") }
-];
-
 // ==================== STATE ====================
 const KEY = "pymaster_lms_v3";
-const defState = { done: [], solved: [], bestQuiz: {}, xp: 0, streak: 1, font: 13, totalAns: 0, totalOk: 0 };
-let state = (() => { try { return { ...defState, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { ...defState }; } })();
+const defState = () => ({ done: [], solved: [], bestQuiz: {}, xp: 0, streak: 0, font: 14, wrong: [], code: {}, name: "" });
+let state = (() => { try { return { ...defState(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return defState(); } })();
 let view = "dashboard";
 let curTopic = 1;
 let lCat = "Barchasi";
@@ -557,22 +387,17 @@ let pTab = "debug";
 let curTask = "d1";
 let qSession = null;
 let qTimer = null;
-let lastWrongIdx = null;
-let lastOkIdx = null;
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
   updateChrome();
 }
-function addXP(pts) {
-  state.xp += pts;
-  save();
-  spawnXPPopup(pts);
-}
+// Ballni server hisoblaydi (lms.js), bu yerda faqat ko'rsatiladi
 function spawnXPPopup(pts) {
   const el = document.createElement("div");
   el.className = "xp-popup";
-  el.textContent = `+${pts} XP ⚡`;
+  if (pts < 0) el.style.color = "#fb7185";
+  el.textContent = `${pts > 0 ? "+" : "−"}${Math.abs(pts)} ball ⚡`;
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 1200);
 }
@@ -584,36 +409,33 @@ function toast(msg) {
   clearTimeout(window._t);
   window._t = setTimeout(() => { el.classList.add("opacity-0", "pointer-events-none"); el.classList.remove("opacity-100"); }, 2200);
 }
+function applyFont() { document.documentElement.style.setProperty("--fs", state.font + "px"); }
 function bumpFont(d) {
-  state.font = Math.min(18, Math.max(11, state.font + d));
-  save();
-  const ed = document.getElementById("code-editor");
-  const ln = document.getElementById("line-nums");
-  if (ed && ln) { ed.style.fontSize = state.font + "px"; ln.style.fontSize = state.font + "px"; }
-  toast(`Shrift: ${state.font}px`);
+  state.font = Math.min(24, Math.max(12, state.font + d));
+  save(); applyFont();
+  toast(`Kod shrifti: ${state.font}px`);
 }
-function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+const PY_KW = new Set("def class return if elif else for while break continue pass import from as try except finally raise with lambda match case True False None in not and or is global nonlocal yield del assert".split(" "));
+const PY_FN = new Set("print len range int str float bool list dict set tuple sorted sum min max map filter enumerate zip type isinstance issubclass super open input".split(" "));
 function hlPy(code) {
-  return esc(code).split("\n").map(line => {
-    if (/^\s*#/.test(line)) return `<span class="tok-cmt">${line}</span>`;
-    let cmt = "";
-    const i = line.indexOf("#");
-    if (i > -1) { cmt = `<span class="tok-cmt">${line.slice(i)}</span>`; line = line.slice(0, i); }
-    return line
-      .replace(/(""".*?"""|"[^"]*"|'[^']*')/g, '<span class="tok-str">$1</span>')
-      .replace(/(@\w+)/g, '<span class="tok-dec">$1</span>')
-      .replace(/\b(def|class|return|if|elif|else|for|while|break|continue|pass|import|from|as|try|except|finally|with|lambda|match|case|True|False|None|in|not|and|or)\b/g, '<span class="tok-kw">$1</span>')
-      .replace(/\b(print|len|range|int|str|float|bool|list|dict|set|tuple|sorted|sum|type|isinstance|issubclass|super|open|input)\b/g, '<span class="tok-fn">$1</span>')
-      .replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>') + cmt;
-  }).join("\n");
+  const re = /("""[\s\S]*?"""|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(#[^\n]*)|(@\w+)|\b(\d+(?:\.\d+)?)\b|([A-Za-z_]\w*)/g;
+  let out = "", last = 0;
+  for (const m of code.matchAll(re)) {
+    const cls = m[1] ? "str" : m[2] ? "cmt" : m[3] ? "dec" : m[4] ? "num" : PY_KW.has(m[5]) ? "kw" : PY_FN.has(m[5]) ? "fn" : "";
+    out += esc(code.slice(last, m.index)) + (cls ? `<span class="tok-${cls}">${esc(m[0])}</span>` : esc(m[0]));
+    last = m.index + m[0].length;
+  }
+  return out + esc(code.slice(last));
 }
-function copyTxt(enc) {
-  const ta = document.createElement("textarea");
-  ta.value = decodeURIComponent(enc);
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand("copy"); toast("✅ Kod nusxalandi!"); } catch { toast("Nusxalab bo'lmadi"); }
-  ta.remove();
+function shuffle(a) {
+  const r = [...a];
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+async function copyTxt(id) {
+  try { await navigator.clipboard.writeText(TOPICS.find(t => t.id === id).code); toast("✅ Kod nusxalandi!"); }
+  catch { toast("Nusxalab bo'lmadi"); }
 }
 
 // ==================== CONFETTI BURST ====================
@@ -665,7 +487,7 @@ const VIEW_ORDER = ["dashboard", "lessons", "quizzes", "practice"];
 function updateChrome() {
   const pct = Math.round((state.done.length / 23) * 100);
   document.getElementById("hdr-xp").textContent = state.xp;
-  document.getElementById("sb-xp").textContent = `${state.xp} XP`;
+  document.getElementById("sb-xp").textContent = `${state.xp} ball`;
   document.getElementById("sb-bar").style.width = `${pct}%`;
   document.getElementById("sb-done").textContent = `${state.done.length} / 23 dars`;
   document.getElementById("sb-streak").textContent = `🔥 ${state.streak} kun`;
@@ -696,12 +518,13 @@ function go(v, bounceEl) {
     dashboard: ["PyMaster LMS", "Shaxsiy natijalar va boshqaruv"],
     lessons: ["Darslar (23 mavzu)", "Python 3.10+ to'liq dasturi"],
     quizzes: ["Testlar markazi", `${QUIZZES.length} ta savol banki`],
-    practice: ["Amaliyot (VS Code)", "8 Debug + 8 Masala"]
+    practice: ["Amaliyot", `Haqiqiy Python: ${TASKS.length} ta topshiriq`]
   };
   if (titles[v]) {
     document.getElementById("hdr-title").textContent = titles[v][0];
     document.getElementById("hdr-sub").textContent = titles[v][1];
   }
+  if (v === "quizzes" && qSession && !qSession.done) startTimer(); // yarim qolgan test davom etadi
   updateChrome();
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -725,12 +548,13 @@ function viewDashboard() {
   <div class="fade-up space-y-5">
     <section class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="text-center sm:text-left">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-[11px] font-bold text-indigo-300">✨ Yangi avlod LMS</span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-3 tracking-tight">Salom, Dasturchi!</h1>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-md">23 ta dars, 690+ ta test savoli va VS Code Dark+ uslubidagi amaliyot laboratoriyasi bir joyda.</p>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-[11px] font-bold text-indigo-300">🔥 Ketma-ket ${state.streak} kun</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-3 tracking-tight">Salom, ${esc(state.name || "Dasturchi")}!</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-md">23 ta dars, ${QUIZZES.length} ta test savoli va brauzerda ishlaydigan haqiqiy Python bilan ${TASKS.length} ta amaliy topshiriq.</p>
         <div class="flex flex-wrap justify-center sm:justify-start gap-2.5 mt-4">
           <button onclick="go('lessons')" class="btn-press px-5 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 text-white text-xs font-extrabold shadow-lg shadow-indigo-500/30">Darslarni boshlash →</button>
           <button onclick="startQuiz('quick')" class="btn-press px-5 py-2.5 rounded-2xl bg-slate-800/80 border border-slate-700/70 text-white text-xs font-bold hover:border-cyan-400/50">Tezkor test (15)</button>
+          ${state.wrong.length ? `<button onclick="startQuiz('wrong')" class="btn-press px-5 py-2.5 rounded-2xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs font-bold">Xatolarim ustida ishlash (${state.wrong.length})</button>` : ""}
         </div>
       </div>
 
@@ -757,9 +581,9 @@ function viewDashboard() {
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       ${[
-        ["⚡ Jami XP", state.xp, "text-emerald-400"],
+        ["⚡ Jami ball", state.xp, "text-emerald-400"],
         ["📚 Tugatilgan", `${state.done.length}/23`, "text-white"],
-        ["📝 Test savollar", `${QUIZZES.length}+`, "text-cyan-400"],
+        ["📝 Test savollar", QUIZZES.length, "text-cyan-400"],
         ["💻 Yechilgan kod", `${state.solved.length}/${TASKS.length}`, "text-violet-400"]
       ].map(([lbl, val, cls], idx) => `
         <div class="glass-card glass-card-hover stagger-item rounded-2xl p-4" style="--idx:${idx}">
@@ -795,16 +619,22 @@ function viewDashboard() {
 // ==================== VIEW: LESSONS ====================
 function viewLessons() {
   const cats = ["Barchasi","Asoslar","Tuzilmalar","Funksiyalar","Git","OOP"];
-  const list = TOPICS.filter(t => (lCat === "Barchasi" || t.cat === lCat) && (!lSearch || t.title.toLowerCase().includes(lSearch.toLowerCase())));
   return `
   <div class="fade-up space-y-4">
-    <input id="l-search" value="${esc(lSearch)}" oninput="onLSearch(this.value)" placeholder="Mavzu qidirish (masalan: list, while, OOP)..."
+    <input id="l-search" type="search" aria-label="Mavzu qidirish" value="${esc(lSearch)}" oninput="onLSearch(this.value)" placeholder="Mavzu qidirish (masalan: list, while, OOP)..."
       class="w-full px-4 py-3 rounded-2xl glass-card text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400"/>
     <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
       ${cats.map(c => `<button onclick="lCat='${c}';render()" class="btn-press shrink-0 px-4 py-2 rounded-full text-xs font-bold border ${lCat===c ? 'bg-gradient-to-r from-indigo-500 to-cyan-500 text-white border-transparent shadow-lg shadow-indigo-500/20' : 'glass-card text-slate-300 border-slate-700/50'}">${c}</button>`).join("")}
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
-      ${list.map((t, idx) => {
+    <div id="l-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">${lessonCards()}</div>
+  </div>`;
+}
+const topicCount = id => QUIZZES.filter(q => q.t === id).length;
+function lessonCards() {
+  const s = lSearch.trim().toLowerCase();
+  const list = TOPICS.filter(t => (lCat === "Barchasi" || t.cat === lCat) && (!s || (t.title + " " + t.what + " " + t.cat).toLowerCase().includes(s)));
+  if (!list.length) return `<p class="text-sm text-slate-400">Hech narsa topilmadi.</p>`;
+  return `${list.map((t, idx) => {
         const done = state.done.includes(t.id);
         const best = state.bestQuiz["topic_" + t.id];
         return `
@@ -812,32 +642,30 @@ function viewLessons() {
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/15 border border-indigo-400/25 text-[10px] font-bold text-indigo-300">${t.id}-dars • ${t.cat}</span>
-              ${done ? `<span class="text-[11px] font-bold text-emerald-400">✓ Tugatildi</span>` : `<span class="text-[10px] text-cyan-300 font-semibold">30 savol</span>`}
+              ${done ? `<span class="text-[11px] font-bold text-emerald-400">✓ Tugatildi</span>` : `<span class="text-[10px] text-cyan-300 font-semibold">${topicCount(t.id)} savol</span>`}
             </div>
-            <h3 class="font-bold text-white text-sm leading-snug">${t.title}</h3>
-            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">${t.what}</p>
+            <h3 class="font-bold text-white text-sm leading-snug">${esc(t.title)}</h3>
+            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2">${esc(t.what)}</p>
           </div>
           <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-700/40 text-[11px]">
             <span class="text-slate-400">${best !== undefined ? `Test: <b class="text-emerald-400">${best}%</b>` : "O'rganishni boshlash"}</span>
             <span class="text-cyan-400 font-bold">Ochish →</span>
           </div>
         </button>`;
-      }).join("")}
-    </div>
-  </div>`;
+      }).join("")}`;
 }
-function onLSearch(v) { lSearch = v; render(); const el = document.getElementById("l-search"); if (el) { el.focus(); el.setSelectionRange(v.length, v.length); } }
+function onLSearch(v) { lSearch = v; document.getElementById("l-list").innerHTML = lessonCards(); }
 
 function openTopic(id) {
   curTopic = id; view = "topic";
   const t = TOPICS.find(x => x.id === id);
   document.getElementById("hdr-title").textContent = `${t.id}. ${t.title}`;
-  document.getElementById("hdr-sub").textContent = `${t.cat} • Nazariya + 30 test`;
+  document.getElementById("hdr-sub").textContent = `${t.cat} • Nazariya + ${topicCount(t.id)} test`;
   updateChrome(); render(); window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function toggleDone(id) {
   const i = state.done.indexOf(id);
-  if (i === -1) { state.done.push(id); addXP(25); fireConfetti(); toast("Dars tugatildi! +25 XP"); }
+  if (i === -1) { state.done.push(id); save(); fireConfetti(); toast("Dars tugatildi!"); }
   else { state.done.splice(i, 1); save(); }
   render();
 }
@@ -851,38 +679,38 @@ function viewTopic() {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">${t.id}-dars • ${t.cat}</span>
-          <h1 class="text-xl font-extrabold text-white mt-2">${t.title}</h1>
+          <h1 class="text-xl font-extrabold text-white mt-2">${esc(t.title)}</h1>
         </div>
         <button onclick="toggleDone(${t.id})" class="btn-press px-4 py-2.5 rounded-2xl text-xs font-extrabold border ${done ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-800 border-slate-600 text-white'}">
-          ${done ? "✓ O'zlashtirildi" : "Darsni tugatdim (+25 XP)"}
+          ${done ? "✓ O'zlashtirildi" : "Darsni tugatdim"}
         </button>
       </div>
 
       <div class="rounded-2xl bg-slate-900/55 border border-slate-700/50 p-4">
         <div class="text-xs font-extrabold text-cyan-300 mb-1">💡 Nima bu?</div>
-        <p class="text-sm text-slate-200 leading-relaxed">${t.what}</p>
+        <p class="text-sm text-slate-200 leading-relaxed">${esc(t.what)}</p>
       </div>
 
       <div class="rounded-2xl bg-slate-900/55 border border-slate-700/50 p-4">
         <div class="text-xs font-extrabold text-indigo-300 mb-2">📌 Muhim qoidalar</div>
-        <ul class="space-y-1.5 text-sm text-slate-200 list-disc pl-5">${t.rules.map(r => `<li>${r}</li>`).join("")}</ul>
+        <ul class="space-y-1.5 text-sm text-slate-200 list-disc pl-5">${t.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
       </div>
 
       <div class="rounded-2xl bg-amber-500/10 border border-amber-400/35 p-4">
         <div class="text-xs font-extrabold text-amber-300 mb-1">⚠️ Ko'p uchraydigan xato</div>
-        <p class="text-sm text-amber-100/90">${t.mistake}</p>
+        <p class="text-sm text-amber-100/90">${esc(t.mistake)}</p>
       </div>
 
       <div>
         <div class="flex items-center justify-between px-4 py-2.5 rounded-t-2xl bg-[#1e2130] border border-slate-700/50 border-b-0">
           <span class="text-xs font-mono text-emerald-300">example_${t.id}.py</span>
-          <button onclick="copyTxt('${encodeURIComponent(t.code)}')" class="btn-press text-xs font-bold text-cyan-300">Nusxa olish</button>
+          <button onclick="copyTxt(${t.id})" class="btn-press text-xs font-bold text-cyan-300">Nusxa olish</button>
         </div>
-        <pre class="vs-code-bg rounded-b-2xl p-4 overflow-x-auto font-mono leading-relaxed" style="font-size:${state.font}px"><code>${hlPy(t.code)}</code></pre>
+        <pre class="vs-code-bg rounded-b-2xl p-4 overflow-x-auto font-mono leading-relaxed" style="font-size:var(--fs)"><code>${hlPy(t.code)}</code></pre>
       </div>
 
       <div class="flex flex-wrap justify-between gap-2 pt-3 border-t border-slate-700/40">
-        <button onclick="startQuiz('topic', ${t.id})" class="btn-press px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-xs font-extrabold text-white shadow-lg shadow-indigo-500/20">📝 Shu mavzudan 30 ta testni boshlash</button>
+        <button onclick="startQuiz('topic', ${t.id})" class="btn-press px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-xs font-extrabold text-white shadow-lg shadow-indigo-500/20">📝 Shu mavzudan ${topicCount(t.id)} ta testni boshlash</button>
         <div class="flex gap-2">
           ${t.id > 1 ? `<button onclick="openTopic(${t.id-1})" class="btn-press px-4 py-2.5 rounded-2xl bg-slate-800 text-xs font-bold text-white">← Oldingi</button>` : ""}
           ${t.id < 23 ? `<button onclick="openTopic(${t.id+1})" class="btn-press px-4 py-2.5 rounded-2xl bg-slate-800 text-xs font-bold text-white">Keyingi →</button>` : ""}
@@ -927,16 +755,16 @@ function viewQuizHub() {
       }).join("")}
     </div>
 
-    <h3 class="font-extrabold text-white text-sm">Har bir mavzu (30 ta savoldan)</h3>
+    <h3 class="font-extrabold text-white text-sm">Mavzular bo'yicha</h3>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
       ${TOPICS.map((t, idx) => {
         const best = state.bestQuiz["topic_" + t.id];
         return `<button onclick="startQuiz('topic', ${t.id})" class="glass-card glass-card-hover stagger-item btn-press rounded-2xl p-3.5 text-left flex items-center justify-between gap-2" style="--idx:${Math.min(idx,10)}">
           <div class="min-w-0">
-            <div class="text-xs font-bold text-white truncate">${t.id}. ${t.title}</div>
+            <div class="text-xs font-bold text-white truncate">${t.id}. ${esc(t.title)}</div>
             ${best !== undefined ? `<div class="text-[10px] text-emerald-400 font-semibold mt-0.5">Rekord: ${best}%</div>` : ""}
           </div>
-          <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-xl bg-indigo-500/20 text-indigo-300">30 savol</span>
+          <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-xl bg-indigo-500/20 text-indigo-300">${topicCount(t.id)} savol</span>
         </button>`;
       }).join("")}
     </div>
@@ -944,47 +772,49 @@ function viewQuizHub() {
 }
 
 function startQuiz(mode, param = null) {
-  let pool = [], title = "", key = mode;
-  if (mode === "marathon") { pool = [...QUIZZES].sort(()=>Math.random()-0.5).slice(0, 50); title = "Marafon (50 savol)"; }
-  else if (mode === "quick") { pool = [...QUIZZES].sort(()=>Math.random()-0.5).slice(0, 15); title = "Tezkor test (15 savol)"; }
+  let pool = [], title = "", key = mode, lim = Infinity;
+  if (mode === "marathon") { pool = QUIZZES.slice(); lim = 50; title = "Marafon (50 savol)"; }
+  else if (mode === "quick") { pool = QUIZZES.slice(); lim = 15; title = "Tezkor test (15 savol)"; }
   else if (mode === "cat") { pool = QUIZZES.filter(q => TOPICS.find(t=>t.id===q.t).cat === param); title = `${param} testi`; key = "cat_" + param; }
   else if (mode === "topic") { pool = QUIZZES.filter(q => q.t === param); const tp = TOPICS.find(x=>x.id===param); title = `${tp.id}. ${tp.title}`; key = "topic_" + param; }
 
+  else if (mode === "wrong") { pool = QUIZZES.filter(q => state.wrong.includes(qid(q))); title = "Xatolar ustida ishlash"; lim = 30; }
+  // savollar va variantlar har safar aralashtiriladi (ord: ekrandagi tartib)
+  pool = shuffle(pool).slice(0, lim).map(q => ({ ...q, id: qid(q), ord: shuffle([0, 1, 2, 3]) }));
+  if (!pool.length) { toast("Bu yerda hozircha savol yo'q"); return; }
+
   qSession = { title, mode: key, qs: pool, i: 0, score: 0, sel: null, done: false, wrongs: [], sec: pool.length * 30 };
-  lastWrongIdx = null; lastOkIdx = null;
   view = "quizzes";
   document.getElementById("hdr-title").textContent = "Test jarayoni";
   document.getElementById("hdr-sub").textContent = title;
+  startTimer();
+  updateChrome(); render();
+}
+function startTimer() {
   clearInterval(qTimer);
   qTimer = setInterval(() => {
     if (!qSession || qSession.done) return clearInterval(qTimer);
     qSession.sec--;
     const el = document.getElementById("qt");
     if (el) el.textContent = `⏱ ${Math.floor(qSession.sec/60)}:${String(qSession.sec%60).padStart(2,"0")}`;
-    if (qSession.sec <= 0) finishQuiz();
+    if (qSession.sec <= 0) { toast("Vaqt tugadi"); finishQuiz(); }
   }, 1000);
-  updateChrome(); render();
 }
 
 function pickAns(idx) {
   if (qSession.sel !== null) return;
   qSession.sel = idx;
   const q = qSession.qs[qSession.i];
-  state.totalAns++;
   if (idx === q.a) {
     qSession.score++;
-    state.totalOk++;
-    lastOkIdx = idx;
-    spawnXPPopup(10);
+    state.wrong = state.wrong.filter(x => x !== q.id);
   } else {
-    lastWrongIdx = idx;
-    lastOkIdx = q.a;
+    if (!state.wrong.includes(q.id)) state.wrong.push(q.id);
     qSession.wrongs.push({ q: q.q, your: q.o[idx], right: q.o[q.a], e: q.e });
   }
   save(); render();
 }
 function nextQ() {
-  lastWrongIdx = null; lastOkIdx = null;
   if (qSession.i + 1 < qSession.qs.length) { qSession.i++; qSession.sel = null; render(); }
   else finishQuiz();
 }
@@ -992,8 +822,8 @@ function finishQuiz() {
   clearInterval(qTimer);
   qSession.done = true;
   const pct = Math.round((qSession.score / qSession.qs.length) * 100);
-  if (pct > (state.bestQuiz[qSession.mode] || 0)) state.bestQuiz[qSession.mode] = pct;
-  addXP(qSession.score * 10);
+  if (qSession.mode !== "wrong" && pct >= (state.bestQuiz[qSession.mode] || 0)) state.bestQuiz[qSession.mode] = pct;
+  save();
   if (pct >= 70) fireConfetti();
   render();
 }
@@ -1006,9 +836,9 @@ function viewQuizRun() {
       <div class="glass-card rounded-3xl p-6 text-center space-y-3">
         <div class="text-5xl">${pct >= 80 ? "🏆" : pct >= 50 ? "🎉" : "📚"}</div>
         <h2 class="text-xl font-extrabold text-white">Test yakunlandi!</h2>
-        <p class="text-xs text-slate-400">${s.title}</p>
+        <p class="text-xs text-slate-400">${esc(s.title)}</p>
         <div class="text-5xl font-extrabold ${pct>=70 ? 'text-emerald-400' : 'text-amber-400'}">${pct}%</div>
-        <p class="text-sm text-slate-200">${s.score} / ${s.qs.length} ta to'g'ri • +${s.score * 10} XP</p>
+        <p class="text-sm text-slate-200">${s.score} / ${s.qs.length} ta to'g'ri</p>
         <div class="flex gap-2 justify-center pt-2">
           <button onclick="qSession=null;go('quizzes')" class="btn-press px-5 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-xs font-extrabold">Testlarga qaytish</button>
           <button onclick="qSession=null;go('dashboard')" class="btn-press px-5 py-2.5 rounded-2xl bg-slate-800 text-white text-xs font-bold">Bosh sahifa</button>
@@ -1045,7 +875,8 @@ function viewQuizRun() {
     <div class="glass-card rounded-3xl p-5 space-y-4">
       <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug">${esc(q.q)}</h2>
       <div class="space-y-2.5">
-        ${q.o.map((opt, idx) => {
+        ${q.ord.map((idx, pos) => {
+          const opt = q.o[idx];
           let cls = "bg-slate-900/60 border-slate-700/60 text-slate-200 hover:border-indigo-400";
           let anim = "";
           if (s.sel !== null) {
@@ -1054,14 +885,14 @@ function viewQuizRun() {
             else cls = "bg-slate-900/30 border-slate-800 text-slate-500";
           }
           return `<button onclick="pickAns(${idx})" class="btn-press w-full text-left px-4 py-3.5 rounded-2xl border text-sm flex items-center gap-3 transition ${cls} ${anim}">
-            <span class="w-7 h-7 shrink-0 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-xs font-mono font-bold">${String.fromCharCode(65 + idx)}</span>
+            <span class="w-7 h-7 shrink-0 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-xs font-mono font-bold">${String.fromCharCode(65 + pos)}</span>
             <span>${esc(opt)}</span>
           </button>`;
         }).join("")}
       </div>
       ${s.sel !== null ? `
       <div class="rounded-2xl p-3.5 text-xs ${s.sel===q.a ? 'bg-emerald-500/15 border border-emerald-400/35 text-emerald-200' : 'bg-rose-500/15 border border-rose-400/35 text-rose-200'}">
-        <b class="block mb-1">${s.sel===q.a ? "✅ To'g'ri! +10 XP" : "❌ Noto'g'ri"}</b>
+        <b class="block mb-1">${s.sel===q.a ? "✅ To'g'ri!" : "❌ Noto'g'ri"}</b>
         ${esc(q.e)}
       </div>
       <button onclick="nextQ()" class="btn-press w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-cyan-500 text-white text-sm font-extrabold">
@@ -1082,8 +913,8 @@ function viewPractice() {
   return `
   <div class="fade-up space-y-4">
     <div class="flex gap-2">
-      <button onclick="pTab='debug';curTask='d1';render()" class="btn-press flex-1 sm:flex-none px-4 py-2.5 rounded-2xl text-xs font-extrabold border ${pTab==='debug' ? 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white border-transparent' : 'glass-card text-slate-300 border-slate-700/50'}">🐞 Xato topish (8)</button>
-      <button onclick="pTab='solve';curTask='s1';render()" class="btn-press flex-1 sm:flex-none px-4 py-2.5 rounded-2xl text-xs font-extrabold border ${pTab==='solve' ? 'bg-gradient-to-r from-cyan-500 to-indigo-500 text-white border-transparent' : 'glass-card text-slate-300 border-slate-700/50'}">🧩 Masala yechish (8)</button>
+      <button onclick="pTab='debug';curTask='d1';render()" class="btn-press flex-1 sm:flex-none px-4 py-2.5 rounded-2xl text-xs font-extrabold border ${pTab==='debug' ? 'bg-gradient-to-r from-indigo-500 to-violet-500 text-white border-transparent' : 'glass-card text-slate-300 border-slate-700/50'}">🐞 Xato topish (${TASKS.filter(t => t.type === "debug").length})</button>
+      <button onclick="pTab='solve';curTask='s1';render()" class="btn-press flex-1 sm:flex-none px-4 py-2.5 rounded-2xl text-xs font-extrabold border ${pTab==='solve' ? 'bg-gradient-to-r from-cyan-500 to-indigo-500 text-white border-transparent' : 'glass-card text-slate-300 border-slate-700/50'}">🧩 Masala yechish (${TASKS.filter(t => t.type === "solve").length})</button>
     </div>
 
     <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -1093,9 +924,9 @@ function viewPractice() {
     <div class="glass-card rounded-2xl p-4">
       <div class="flex items-center justify-between gap-2 mb-1">
         <h3 class="font-extrabold text-white text-sm">${act.title}</h3>
-        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${done ? 'bg-emerald-500/20 text-emerald-300' : 'bg-indigo-500/20 text-indigo-300'}">${done ? "✓ Yechilgan" : "Oson"}</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${done ? 'bg-emerald-500/20 text-emerald-300' : 'bg-indigo-500/20 text-indigo-300'}">${done ? "✓ Yechilgan" : "+25 ball"}</span>
       </div>
-      <p class="text-xs sm:text-sm text-slate-300">${act.desc}</p>
+      <p class="text-xs sm:text-sm text-slate-300">${esc(act.desc)}</p>
     </div>
 
     <div>
@@ -1112,18 +943,17 @@ function viewPractice() {
         ${syms.map(s => `<button type="button" onclick="ins('${s}')" class="btn-press shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono text-slate-200">${esc(s)}</button>`).join("")}
       </div>
       <div class="editor-shell">
-        <div id="line-nums" class="line-nums" style="font-size:${state.font}px">1</div>
-        <textarea id="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" style="font-size:${state.font}px">${esc(act.start)}</textarea>
+        <div id="line-nums" class="line-nums">1</div>
+        <textarea id="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Kod muharriri">${esc(state.code[act.id] ?? act.start)}</textarea>
       </div>
     </div>
 
     <div class="flex flex-wrap gap-2">
-      <button onclick="checkTask()" class="btn-press flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-white text-xs font-extrabold shadow-lg shadow-emerald-500/20">▶ Tekshirish</button>
-      <button onclick="showHint()" class="btn-press px-4 py-3 rounded-2xl glass-card text-amber-300 text-xs font-bold">💡 Yordam</button>
-      <button onclick="showSol()" class="btn-press px-4 py-3 rounded-2xl glass-card text-slate-300 text-xs font-bold">👁 Javob</button>
+      <button onclick="showHint()" class="btn-press flex-1 sm:flex-none px-4 py-3 rounded-2xl glass-card text-amber-300 text-xs font-bold">💡 Yordam</button>
+      <button onclick="showSol()" class="btn-press flex-1 sm:flex-none px-4 py-3 rounded-2xl glass-card text-slate-300 text-xs font-bold">👁 Javob</button>
     </div>
 
-    <div id="out" class="hidden rounded-2xl border p-3.5 text-xs font-mono whitespace-pre-wrap"></div>
+    <div id="out" role="status" class="hidden rounded-2xl border p-3.5 text-xs font-mono whitespace-pre-wrap"></div>
   </div>`;
 }
 
@@ -1131,7 +961,7 @@ function initEditor() {
   const ed = document.getElementById("code-editor"), ln = document.getElementById("line-nums");
   if (!ed || !ln) return;
   const upd = () => { ln.innerHTML = Array.from({ length: ed.value.split("\n").length }, (_, i) => i + 1).join("<br>"); };
-  ed.addEventListener("input", upd);
+  ed.addEventListener("input", () => { upd(); state.code[curTask] = ed.value; try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} });
   ed.addEventListener("scroll", () => { ln.scrollTop = ed.scrollTop; });
   ed.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); ins("Tab"); } });
   upd();
@@ -1144,26 +974,74 @@ function ins(s) {
   ed.selectionStart = ed.selectionEnd = a + v.length;
   ed.focus(); ed.dispatchEvent(new Event("input"));
 }
-function resetCode() { const act = TASKS.find(t=>t.id===curTask); const ed = document.getElementById("code-editor"); if (ed && act) { ed.value = act.start; ed.dispatchEvent(new Event("input")); } }
-function showHint() { const act = TASKS.find(t=>t.id===curTask); const o = document.getElementById("out"); o.className = "rounded-2xl border border-amber-400/40 bg-amber-500/10 text-amber-200 p-3.5 text-xs font-mono fade-up"; o.textContent = "💡 Yordam: " + act.hint; }
+function resetCode() { const act = TASKS.find(t=>t.id===curTask); const ed = document.getElementById("code-editor"); if (ed && act) { ed.value = act.start; ed.dispatchEvent(new Event("input")); delete state.code[act.id]; save(); } }
+function showHint() { const act = TASKS.find(t=>t.id===curTask); const o = document.getElementById("out"); o.className = "rounded-2xl border border-amber-400/40 bg-amber-500/10 text-amber-200 p-3.5 text-xs font-mono whitespace-pre-wrap fade-up"; o.textContent = "💡 Yordam: " + act.hint; }
 function showSol() { const act = TASKS.find(t=>t.id===curTask); const ed = document.getElementById("code-editor"); ed.value = act.sol; ed.dispatchEvent(new Event("input")); toast("Namuna yechim qo'yildi"); }
-function checkTask() {
-  const act = TASKS.find(t=>t.id===curTask), ed = document.getElementById("code-editor"), o = document.getElementById("out");
-  if (act.ok(ed.value)) {
-    o.className = "rounded-2xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-200 p-3.5 text-xs font-mono anim-pulse-ok";
-    o.textContent = "✅ Ajoyib! Yechim to'g'ri.";
+// Python alohida oqimda (runner.js). Birinchi marta ~10 MB yuklanadi, keyin brauzer keshidan olinadi.
+let pyWorker = null, pySeq = 0, pyBusy = false;
+function runPy(code, test) {
+  return new Promise((res, rej) => {
+    const id = ++pySeq;
+    let timer;
+    const kill = msg => { pyWorker?.terminate(); pyWorker = null; rej(new Error(msg)); };
+    const wait = (sec, msg) => { clearTimeout(timer); timer = setTimeout(() => kill(msg), sec * 1000); };
+    pyWorker ||= new Worker("runner.js");
+    pyWorker.onerror = () => { clearTimeout(timer); kill("Python yuklanmadi. Internetni tekshirib, qayta urinib ko'ring."); };
+    pyWorker.onmessage = ({ data }) => {
+      if (data.id !== id) return;
+      if (data.started) return wait(6, "Kod 6 soniyada tugamadi. Cheksiz sikl yo'qligini tekshiring.");
+      clearTimeout(timer);
+      if (data.fail) kill("Python yuklanmadi. Internetni tekshirib, qayta urinib ko'ring."); else res(data.result);
+    };
+    wait(90, "Python yuklanmadi: internet juda sekin. Qayta urinib ko'ring.");
+    pyWorker.postMessage({ id, code, test });
+  });
+}
+const OUT_CLS = {
+  ok: "border-emerald-400/40 bg-emerald-500/15 text-emerald-200 anim-pulse-ok",
+  bad: "border-rose-400/40 bg-rose-500/15 text-rose-200 anim-shake",
+  info: "border-slate-600 bg-slate-900/70 text-slate-200"
+};
+function showOut(kind, text) {
+  const o = document.getElementById("out"); if (!o) return;
+  o.className = "rounded-2xl border p-3.5 text-xs font-mono whitespace-pre-wrap break-words " + OUT_CLS[kind];
+  o.textContent = text;
+  o.scrollIntoView({ block: "nearest" });
+}
+// Natija: {ok, out, error}; ishga tushmagan bo'lsa null (bunda ball ayirilmaydi)
+async function execTask(test) {
+  if (pyBusy) return null;
+  const id = curTask;
+  pyBusy = true;
+  showOut("info", pyWorker ? "⏳ Bajarilmoqda..." : "⏳ Python yuklanmoqda (birinchi marta biroz vaqt oladi)...");
+  try {
+    const r = await runPy(document.getElementById("code-editor").value, test);
+    return view === "practice" && curTask === id ? r : null; // boshqa sahifaga o'tib ketgan
+  } catch (e) { showOut("bad", "⚠️ " + e.message); return null; }
+  finally { pyBusy = false; }
+}
+async function runCode() {
+  const r = await execTask("");
+  if (r) showOut(r.error ? "bad" : "info", (r.out || (r.error ? "" : "(ekranga hech narsa chiqmadi)")) + (r.error ? "\n❌ " + r.error : ""));
+}
+async function checkTask() {
+  const act = TASKS.find(t => t.id === curTask);
+  const r = await execTask(act.test);
+  if (!r) return null;
+  const printed = r.out ? "\n\nNatija:\n" + r.out : "";
+  if (r.ok) {
+    if (!state.solved.includes(act.id)) { state.solved.push(act.id); save(); render(); }
+    showOut("ok", "✅ Ajoyib! Yechim to'g'ri." + printed);
     fireConfetti();
-    if (!state.solved.includes(act.id)) { state.solved.push(act.id); addXP(25); toast("Masala yechildi! +25 XP"); }
-  } else {
-    o.className = "rounded-2xl border border-rose-400/40 bg-rose-500/15 text-rose-200 p-3.5 text-xs font-mono anim-shake";
-    o.textContent = "❌ Hali to'g'ri emas. Maslahat: " + act.hint;
-  }
+  } else showOut("bad", (r.error ? "❌ Xato: " + r.error : "❌ Kod ishladi, lekin natija hali to'g'ri emas.") + printed + "\n\n💡 Maslahat: " + act.hint);
+  return { id: act.id, ok: r.ok };
 }
 
 function openResetModal() { const m = document.getElementById("modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
 document.getElementById("m-cancel").onclick = () => { const m = document.getElementById("modal"); m.classList.add("hidden"); m.classList.remove("flex"); };
 document.getElementById("m-ok").onclick = () => {
-  state = { ...defState }; save();
+  const { xp, streak, font, name, solved } = state;
+  state = { ...defState(), xp, streak, font, name, solved }; qSession = null; save();
   const m = document.getElementById("modal"); m.classList.add("hidden"); m.classList.remove("flex");
   toast("Progress tozalandi"); render();
 };
@@ -1172,6 +1050,7 @@ document.querySelectorAll("[data-view]").forEach(btn => {
   btn.addEventListener("click", () => go(btn.dataset.view, btn));
 });
 
+applyFont();
 updateChrome();
 render();
 </script>

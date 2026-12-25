@@ -1,0 +1,7 @@
+# Maxfiy fayllar: repo ochiq, bular hech qachon GitHub'ga tushmasin
+itc-host.txt
+*token*.txt
+.env
+# O'quvchilar bazasi
+sayt/data/*
+!sayt/data/.htaccess

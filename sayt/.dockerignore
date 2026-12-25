@@ -1,0 +1,8 @@
+itc-host.txt
+*token*.txt
+.env
+data
+tests
+test.php
+Dockerfile
+.dockerignore
