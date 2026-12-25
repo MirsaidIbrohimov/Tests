@@ -12,6 +12,10 @@ RUN sed -i 's/\r$//' /usr/local/bin/lms-start /etc/caddy/Caddyfile /etc/php83/ph
  && php-fpm83 -t \
  && caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 COPY . /srv
-RUN rm -rf /srv/host
+# Fayllar manziliga tarkibidan olingan versiya: yangilanishdan keyin brauzer va Cloudflare eski nusxani bermaydi
+RUN rm -rf /srv/host \
+ && V=$(cat /srv/*.js /srv/*.css /srv/check.py | md5sum | cut -c1-10) \
+ && sed -i "s/?v=dev/?v=$V/g" /srv/index.html /srv/admin.html \
+ && ! grep -q 'v=dev"' /srv/index.html /srv/admin.html
 EXPOSE 8000
 CMD ["lms-start"]

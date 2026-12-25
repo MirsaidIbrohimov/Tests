@@ -240,7 +240,7 @@
     .safe-pb { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); }
     @media (min-width: 1024px) { .safe-pb { padding-bottom: 36px; } }
   </style>
-<link rel="stylesheet" href="lms.css">
+<link rel="stylesheet" href="lms.css?v=dev">
 </head>
 <body class="relative">
 
@@ -373,7 +373,7 @@
     </div>
   </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=dev"></script>
 <script>
 // ==================== STATE ====================
 const KEY = "pymaster_lms_v3";
@@ -978,21 +978,25 @@ function resetCode() { const act = TASKS.find(t=>t.id===curTask); const ed = doc
 function showHint() { const act = TASKS.find(t=>t.id===curTask); const o = document.getElementById("out"); o.className = "rounded-2xl border border-amber-400/40 bg-amber-500/10 text-amber-200 p-3.5 text-xs font-mono whitespace-pre-wrap fade-up"; o.textContent = "💡 Yordam: " + act.hint; }
 function showSol() { const act = TASKS.find(t=>t.id===curTask); const ed = document.getElementById("code-editor"); ed.value = act.sol; ed.dispatchEvent(new Event("input")); toast("Namuna yechim qo'yildi"); }
 // Python (Brython, ~250 KB) alohida oqimda ishlaydi (runner.js). "Amaliyot" ochilganda oldindan yuklanadi.
+// ?v=dev o'rniga Dockerfile har yangilanishda yangi versiya yozadi: Cloudflare .js fayllarni 4 soat keshlaydi,
+// versiyasiz eski va yangi fayllar aralashib, tekshirish ishlamay qoladi.
+const PY_URL = "runner.js?v=dev";
 let pyWorker = null, pySeq = 0, pyBusy = false;
-function warmPy() { if (!pyWorker) { pyWorker = new Worker("runner.js"); pyWorker.postMessage({ warm: true }); } }
+function warmPy() { if (!pyWorker) { pyWorker = new Worker(PY_URL); pyWorker.postMessage({ warm: true }); } }
 function runPy(code, test) {
   return new Promise((res, rej) => {
     const id = ++pySeq;
     let timer;
-    const kill = msg => { pyWorker?.terminate(); pyWorker = null; rej(new Error(msg)); };
+    const kill = (msg, retry) => { clearTimeout(timer); pyWorker?.terminate(); pyWorker = null; rej(Object.assign(new Error(msg), { retry })); };
+    const failed = why => kill("Python ishga tushmadi. Sahifani yangilab (Ctrl+F5), qayta urinib ko'ring.\nSabab: " + (why || "fayl yuklanmadi"), true);
     const wait = (sec, msg) => { clearTimeout(timer); timer = setTimeout(() => kill(msg), sec * 1000); };
-    pyWorker ||= new Worker("runner.js");
-    pyWorker.onerror = () => { clearTimeout(timer); kill("Python yuklanmadi. Internetni tekshirib, qayta urinib ko'ring."); };
+    pyWorker ||= new Worker(PY_URL);
+    pyWorker.onerror = e => failed(e.message);
     pyWorker.onmessage = ({ data }) => {
       if (data.id !== id) return;
       if (data.started) return wait(6, "Kod 6 soniyada tugamadi. Cheksiz sikl yo'qligini tekshiring.");
       clearTimeout(timer);
-      if (data.fail) kill("Python yuklanmadi. Internetni tekshirib, qayta urinib ko'ring."); else res(data.result);
+      if (data.fail) failed(data.fail); else res(data.result);
     };
     wait(90, "Python yuklanmadi: internet juda sekin. Qayta urinib ko'ring.");
     pyWorker.postMessage({ id, code, test });
@@ -1016,7 +1020,8 @@ async function execTask(test) {
   pyBusy = true;
   showOut("info", "⏳ Tekshirilmoqda...");
   try {
-    const r = await runPy(document.getElementById("code-editor").value, test);
+    const code = document.getElementById("code-editor").value;
+    const r = await runPy(code, test).catch(e => { if (!e.retry) throw e; return runPy(code, test); }); // bir marta o'zi qayta urinadi
     return view === "practice" && curTask === id ? r : null; // boshqa sahifaga o'tib ketgan
   } catch (e) { showOut("bad", "⚠️ " + e.message); return null; }
   finally { pyBusy = false; }
@@ -1055,6 +1060,6 @@ applyFont();
 updateChrome();
 render();
 </script>
-<script src="lms.js"></script>
+<script src="lms.js?v=dev"></script>
 </body>
 </html>

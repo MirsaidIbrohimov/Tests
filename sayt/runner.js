@@ -3,7 +3,7 @@ self.window = self;
 let ready, stdlib = false;
 async function boot() {
   importScripts('py/brython.min.js');
-  const r = await fetch('check.py');
+  const r = await fetch('check.py' + self.location.search);
   if (!r.ok) throw new Error('check.py yuklanmadi');
   return await r.text();
 }

@@ -54,10 +54,15 @@ def run_task(code, test, stdin="20"):
         write(value + "\n")
         return value
 
-    ns = {"__name__": "__main__", "print": fake_print, "input": fake_input}
+    def fake_exit(code=None):
+        raise SystemExit(code)
+
+    ns = {"__name__": "__main__", "print": fake_print, "input": fake_input, "exit": fake_exit, "quit": fake_exit}
     error, ok = "", False
     try:
         exec(compile(code, "main.py", "exec"), ns)
+    except SystemExit:  # exit() - dasturning oddiy tugashi
+        pass
     except BaseException as e:
         error = _describe(e)
     out = "".join(chunks)
